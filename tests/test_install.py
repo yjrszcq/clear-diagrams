@@ -60,15 +60,32 @@ class InstallTest(unittest.TestCase):
             self.assertTrue((self.home/folder/"skills/clear-diagrams/SKILL.md").exists())
         self.assertFalse((self.home / "profile").exists())
 
+    def assert_references_installed(self, dest):
+        expected = {p.relative_to(ROOT) for p in (ROOT / "references").rglob("*")
+                    if p.suffix in (".md", ".json")}
+        actual = {p.relative_to(dest) for p in (dest / "references").rglob("*") if p.is_file()}
+        self.assertEqual(expected, actual)
+        for rel in expected:
+            self.assertEqual((ROOT / rel).read_bytes(), (dest / rel).read_bytes())
+
+    def test_nested_source_symlink(self):
+        source = self.home / "checkout"
+        shutil.copytree(ROOT / "references", source / "references")
+        (source / "references/examples/linked").symlink_to(ROOT / "references/guides")
+        error = self.call("--harness", "shared", "--source", str(source), fail=True)
+        self.assertIn("Unexpected symlink", error)
+        self.assertFalse(self.target.exists())
+
     def test_package_and_repeat(self):
         self.call("--harness", "shared", "--source", str(ROOT), pipe=True)
         self.assertEqual({p.name for p in self.target.iterdir()},
                          {"SKILL.md", "LICENSE", "scripts", "references"})
+        self.assert_references_installed(self.target)
         self.assertIn("license: MIT", (self.target/"SKILL.md").read_text().split("---")[1])
         self.assertIn("Already up to date", self.call("--harness", "shared"))
         self.assertFalse((self.home / ".local/state").exists())
         subprocess.run(["python3", str(self.target/"scripts/render.py"),
-                        str(self.target/"references/kmeans.json"), "--formats", "svg",
+                        str(self.target/"references/examples/flow/kmeans.json"), "--formats", "svg",
                         "--out-dir", str(self.home)], env=self.env, check=True, capture_output=True)
         self.assertTrue((self.home / "kmeans_assignment_update_flow.svg").is_file())
 
@@ -85,9 +102,9 @@ class InstallTest(unittest.TestCase):
         self.call("--harness", "shared")
         copy = self.home / "copy"
         shutil.copytree(self.target, copy)
-        (copy/"references/sequence.json").unlink()
+        (copy/"references/examples/sequence/sequence.json").unlink()
         self.call("--harness", "shared", "--source", str(copy), fail=True)
-        self.assertTrue((self.target/"references/sequence.json").is_file())
+        self.assertTrue((self.target/"references/examples/sequence/sequence.json").is_file())
 
     def test_activation_failure_restores_previous(self):
         self.call("--harness", "shared")
@@ -138,6 +155,7 @@ cp "$HOME/bundle.tar.gz" "$2"
         dest = self.home/"custom path/clear-diagrams"
         self.assertTrue((dest/"SKILL.md").exists())
         self.assertFalse((dest/"README.md").exists())
+        self.assert_references_installed(dest)
 
 
 if __name__ == "__main__":

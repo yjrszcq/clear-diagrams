@@ -44,10 +44,13 @@ TARGETS = {
 ALIASES = {"claudecode":"claude", "claude-code":"claude", "omp":"ohmypi", "oh-my-pi":"ohmypi",
            "deepseekharness":"deepseek", "deepseek-harness":"deepseek", "dsh":"deepseek",
            "geminicli":"gemini", "gemini-cli":"gemini"}
-REQUIRED = {"SKILL.md", "LICENSE", "scripts/render.py",
-            "references/planning.md", "references/flow.md", "references/grid.md",
-            "references/presentation.md", "references/sequence.md",
-            "references/report_export_workflow.json", "references/report_export_polling_sequence.json"}
+REQUIRED = {"SKILL.md", "LICENSE", "scripts/render.py"}
+REQUIRED_REFERENCES = {
+    "guides/planning.md", "guides/flow.md", "guides/grid.md",
+    "guides/presentation.md", "guides/sequence.md",
+    "examples/flow/report_export_workflow.json",
+    "examples/sequence/report_export_polling_sequence.json",
+}
 
 
 def require(ok, message):
@@ -135,11 +138,15 @@ def destinations(args):
 
 
 def wanted(rel):
-    return rel in REQUIRED or re.fullmatch(r"references/[A-Za-z0-9_-]+\.(?:json|md)", rel)
+    return rel in REQUIRED or re.fullmatch(r"references/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:json|md)", rel)
 
 
 def validate(files):
-    for rel in sorted(REQUIRED):
+    # Pinned releases before the directory split store references at one level.
+    legacy = "references/planning.md" in files and "references/guides/planning.md" not in files
+    refs = {"references/" + (PurePosixPath(path).name if legacy else path)
+            for path in REQUIRED_REFERENCES}
+    for rel in sorted(REQUIRED | refs):
         require(files.get(rel), f"Missing or empty package file: {rel}")
     skill = files["SKILL.md"].decode()
     require(re.match(r"^---\s*\nname: clear-diagrams\s*\n", skill), "Unexpected skill name.")
@@ -159,8 +166,12 @@ def local_files(root):
     require(root.is_dir(), f"Source is not a directory: {root}")
     for folder in ("references","scripts"):
         require(not (root/folder).is_symlink(), f"Unexpected symlink: {root/folder}")
-    paths = REQUIRED | {f"references/{f.name}" for f in (root/"references").iterdir()
-                        if wanted(f"references/{f.name}")}
+    paths = REQUIRED.copy()
+    for path in (root / "references").rglob("*"):
+        require(not path.is_symlink(), f"Unexpected symlink: {path}")
+        rel = path.relative_to(root).as_posix()
+        if wanted(rel):
+            paths.add(rel)
     files = {}
     for rel in sorted(paths):
         path = root / rel
@@ -194,13 +205,14 @@ def download(ref):
 def matches(root, files):
     if not root.is_dir():
         return False
+    directories = {parent.as_posix() for name in files for parent in PurePosixPath(name).parents}
     found = set()
     for p in root.rglob("*"):
         rel = p.relative_to(root).as_posix()
         if p.is_symlink():
             return False
         if p.is_dir():
-            if rel not in ("scripts","references"):
+            if rel not in directories:
                 return False
         elif rel in files and p.is_file() and p.read_bytes() == files[rel]:
             found.add(rel)

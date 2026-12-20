@@ -9,31 +9,40 @@ from xml.etree import ElementTree as ET
 from scripts import render
 
 ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "references/examples"
+IMAGES = ROOT / "docs/images"
 
 
 def drawing(filename):
-    return render.render(json.loads((ROOT / "references" / filename).read_text()))
+    return render.render(json.loads((EXAMPLES / filename).read_text()))
 
 
 class CanvasTest(unittest.TestCase):
     def test_responsive_viewport(self):
-        for folder in ("references", "docs"):
-            for path in (ROOT / folder).glob("*.json"):
-                with self.subTest(plan=path.name):
-                    svg = render.render(json.loads(path.read_text()))
-                    root = ET.fromstring(svg)
-                    self.assertEqual(root.get("width"), "100%")
-                    self.assertIsNone(root.get("height"))
-                    self.assertEqual(root.get("preserveAspectRatio"), "xMidYMid meet")
-                    x, y, w, h = map(int, root.get("viewBox").split())
-                    self.assertEqual((x, y), (0, 0))
-                    self.assertTrue(w > 0 and h > 0)
-                    preview = ROOT / "docs" / json.loads(path.read_text())["filename"]
-                    if preview.exists():
-                        self.assertEqual(preview.read_bytes(), svg)
+        plans = sorted(EXAMPLES.rglob("*.json"))
+        self.assertEqual({p.parent.name for p in plans}, {"flow", "grid", "sequence"})
+        previews = {p.name for p in IMAGES.glob("*.svg")}
+        self.assertTrue(previews)
+        for path in plans:
+            with self.subTest(plan=path.name):
+                plan = json.loads(path.read_text())
+                kind = "grid" if "rows" in plan else plan["type"]
+                self.assertEqual(path.parent.name, kind)
+                svg = render.render(plan)
+                root = ET.fromstring(svg)
+                self.assertEqual(root.get("width"), "100%")
+                self.assertIsNone(root.get("height"))
+                self.assertEqual(root.get("preserveAspectRatio"), "xMidYMid meet")
+                x, y, w, h = map(int, root.get("viewBox").split())
+                self.assertEqual((x, y), (0, 0))
+                self.assertTrue(w > 0 and h > 0)
+                if plan["filename"] in previews:
+                    self.assertEqual((IMAGES / plan["filename"]).read_bytes(), svg)
+                    previews.remove(plan["filename"])
+        self.assertFalse(previews, f"Missing source plans for {previews}")
 
     def test_centered_layout(self):
-        for name in ("report_export_workflow.json", "report_export_polling_sequence.json"):
+        for name in ("flow/report_export_workflow.json", "sequence/report_export_polling_sequence.json"):
             root = ET.fromstring(drawing(name))
             boxes = root.findall(".//{*}rect[@rx]")
             left = min(float(b.get("x")) for b in boxes)
@@ -41,7 +50,7 @@ class CanvasTest(unittest.TestCase):
             self.assertAlmostEqual(left + right, render.canvas_size(root)[0])
 
     def test_fixed_raster_copy(self):
-        svg = drawing("report_export_polling_sequence.json")
+        svg = drawing("sequence/report_export_polling_sequence.json")
         for scale in (1, 2, 3):
             # Capture the converter input without depending on an installed PNG backend.
             header = b"\x89PNG\r\n\x1a\n" + bytes(8) + struct.pack(">II", 680*scale, 614*scale) + bytes(9)

@@ -6,7 +6,7 @@
 
 ## 安装
 
-需要 Bash 和 Python 3.9+，远程安装还需要 `curl`。PNG 的额外依赖见[绘图与导出](docs/guide_CN.md#绘图与导出)。
+需要 Bash 和 Python 3.9+，远程安装还需要 `curl`。PNG 的额外依赖见[绘图与导出](docs/guides/guide_CN.md#绘图与导出)。
 
 **交互式安装** · 在菜单中选择一个或多个 Agent，再选择用户级或项目级安装。
 
@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/yjrszcq/clear-diagrams/main/install
 curl -fsSL https://raw.githubusercontent.com/yjrszcq/clear-diagrams/main/install.sh | bash -s -- --harness codex --scope user
 ```
 
-已有本地仓库时，在仓库根目录运行 `bash install.sh` 打开菜单，或运行 `bash install.sh --harness codex --scope user` 直接安装。其他目标和路径见[安装指南](docs/guide_CN.md#安装)。
+已有本地仓库时，在仓库根目录运行 `bash install.sh` 打开菜单，或运行 `bash install.sh --harness codex --scope user` 直接安装。其他目标和路径见[安装指南](docs/guides/guide_CN.md#安装)。
 
 **让 Agent 安装** · 将以下请求发给 Agent。默认目录为 `~/.agents/skills/clear-diagrams/`。
 
@@ -37,4 +37,4 @@ curl -fsSL https://raw.githubusercontent.com/yjrszcq/clear-diagrams/main/install
 并标明导出失败时会发生什么。
 ```
 
-[使用指南与示例](docs/guide_CN.md) · [Agent 安装说明（英文）](INSTALL.md) · [技能指令](SKILL.md) · [MIT 许可证](LICENSE)
+[使用指南与示例](docs/guides/guide_CN.md) · [Agent 安装说明（英文）](INSTALL.md) · [技能指令](SKILL.md) · [MIT 许可证](LICENSE)

@@ -52,9 +52,9 @@ Work backward from the result to its prerequisites, then retell the process from
 
 ### Explain what changes
 
-- **Alternating optimization.** List what each step reads, modifies and holds fixed. In [K-means](kmeans.json), compress distance calculations and grouping into “Assign each point to its nearest center.” The subtitle can say “Centers fixed, groups change.” Next, move each center to its group's mean while holding groups fixed. Iterate from assignment. The example stops when centers stop moving. Preserve the actual tolerance, iteration cap and Boolean logic if the source specifies them.
-- **Nested loops.** In [DBSCAN](density.json), compress visiting neighbors, querying their neighborhoods and adding candidates into “Expand cluster” with “Until the queue is empty.” Keep the outer question about unvisited points. For implementation detail, expand visited checks, core-point tests, duplicate handling and membership. Distinguish visited points from assigned points. A point provisionally marked as noise may later join a cluster.
-- **New mechanisms.** Show which added operation changes which output. In [counter feedback](safe_cam_merge_feedback_flow.json), explain how the history affects the discount, then connect the update to the step that reads the counter. Explain essential variables and the direction of change near a formula. State only observable effects if design intent is unknown.
+- **Alternating optimization.** List what each step reads, modifies and holds fixed. In [K-means](../examples/flow/kmeans.json), compress distance calculations and grouping into “Assign each point to its nearest center.” The subtitle can say “Centers fixed, groups change.” Next, move each center to its group's mean while holding groups fixed. Iterate from assignment. The example stops when centers stop moving. Preserve the actual tolerance, iteration cap and Boolean logic if the source specifies them.
+- **Nested loops.** In [DBSCAN](../examples/flow/density.json), compress visiting neighbors, querying their neighborhoods and adding candidates into “Expand cluster” with “Until the queue is empty.” Keep the outer question about unvisited points. For implementation detail, expand visited checks, core-point tests, duplicate handling and membership. Distinguish visited points from assigned points. A point provisionally marked as noise may later join a cluster.
+- **New mechanisms.** Show which added operation changes which output. In [counter feedback](../examples/flow/safe_cam_merge_feedback_flow.json), explain how the history affects the discount, then connect the update to the step that reads the counter. Explain essential variables and the direction of change near a formula. State only observable effects if design intent is unknown.
 - **Comparisons.** Share prerequisites and ask the same question across each row. Avoid ranking results from incompatible metrics or conditions. Mark missing values as unreported. Never substitute zero or equality.
 
 ## Map relationships
@@ -85,7 +85,7 @@ Choose a scenario with clear endpoints. For each event record the sender, receiv
 
 ### Two views of one requirement
 
-The [export workflow](report_export_workflow.json) answers when downloading is possible. It needs permission checks, generation results and two distinct failure exits. It can omit poll counts. The [successful exchange](report_export_polling_sequence.json) explains how the page learns of completion through an initial query, worker report, second query and returned link. In both views a job ID proves only acceptance. The two polls illustrate one run. Their count is not fixed.
+The [export workflow](../examples/flow/report_export_workflow.json) answers when downloading is possible. It needs permission checks, generation results and two distinct failure exits. It can omit poll counts. The [successful exchange](../examples/sequence/report_export_polling_sequence.json) explains how the page learns of completion through an initial query, worker report, second query and returned link. In both views a job ID proves only acceptance. The two polls illustrate one run. Their count is not fixed.
 
 ## Turn the outline into JSON
 

@@ -1,6 +1,8 @@
 # Sequence diagram plans
 
-Copy [the revision example](sequence.json). Set `type` to `sequence` and supply a [filename](../SKILL.md#file-naming), `title`, `actors` and `events`. Rewrite the filename for this scenario, for example `manuscript_revision_sequence.svg`. The title and optional `desc` support assistive readers. Put visible assumptions in `note` below the diagram.
+Copy [the revision example](../examples/sequence/sequence.json) for a loop, or use the [English](../examples/sequence/report_export_polling_sequence_en.json) or [Chinese](../examples/sequence/report_export_polling_sequence.json) report export example for a single exchange.
+
+Set `type` to `sequence` and supply a [filename](../../SKILL.md#file-naming), `title`, `actors` and `events`. Rewrite the filename for this scenario, for example `manuscript_revision_sequence.svg`. The title and optional `desc` support assistive readers. Put visible assumptions in `note` below the diagram.
 
 List at least two actors in left-to-right order. Each requires a unique `id` and a `title`. Add `detail` for a responsibility and `color` for a role. Available colors are `white`, `gray`, `purple`, `teal`, `coral` and `red`. Local actions inherit actor colors by default.
 
@@ -18,9 +20,9 @@ Order `events` by time. Use one form per event.
 
 Choose the treatment by interaction scope. Keep actors, conditions and message order intact.
 
-- **Plain background.** For a short continuous request write events directly. See [proof approval](manuscript_proof_approval_sequence.json).
-- **Dashed frame.** For a local loop, retry, optional interaction or other bounded fragment use `"group_style":"dashed"`. Name its scope or exit condition. See [revision loop](sequence.json).
-- **Gray bands.** For successive phases or rounds use `"group_style":"gray"`. Each group has a centered title and pale background separated by whitespace. See [parallel review](editorial_parallel_review_sequence.json).
+- **Plain background.** For a short continuous request write events directly. See [proof approval](../examples/sequence/manuscript_proof_approval_sequence.json).
+- **Dashed frame.** For a local loop, retry, optional interaction or other bounded fragment use `"group_style":"dashed"`. Name its scope or exit condition. See [revision loop](../examples/sequence/sequence.json).
+- **Gray bands.** For successive phases or rounds use `"group_style":"gray"`. Each group has a centered title and pale background separated by whitespace. See [parallel review](../examples/sequence/editorial_parallel_review_sequence.json).
 
 A group looks like `{"group":"Round 1 · Check source","events":[{"at":"service","title":"Check source"}]}`. The top-level `group_style` accepts `dashed`, `gray` and `none`. The last hides titles and frames while retaining events. Move critical conditions into messages, a `caption` or a `note` before hiding titles. Override a group with its own `style`. The older `frame` and `band` forms explicitly select dashed and gray treatments.
 
