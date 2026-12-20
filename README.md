@@ -1,4 +1,4 @@
-# Clear Diagrams · 图序
+# Clear Diagrams
 
 English | [简体中文](README_CN.md)
 

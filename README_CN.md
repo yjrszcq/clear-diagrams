@@ -1,4 +1,4 @@
-# 图序 · Clear Diagrams
+# 图序
 
 [English](README.md) | 简体中文
 
@@ -37,4 +37,4 @@ curl -fsSL https://raw.githubusercontent.com/yjrszcq/clear-diagrams/main/install
 并标明导出失败时会发生什么。
 ```
 
-[使用指南与示例](docs/guides/guide_CN.md) · [Agent 安装说明（英文）](INSTALL.md) · [技能指令](SKILL.md) · [MIT 许可证](LICENSE)
+[使用指南与示例](docs/guides/guide_CN.md) · [Agent 安装说明](INSTALL.md) · [技能指令](SKILL.md) · [MIT 许可证](LICENSE)
