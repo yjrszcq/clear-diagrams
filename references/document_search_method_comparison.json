@@ -1,0 +1,49 @@
+{
+  "type": "flow",
+  "filename": "document_search_method_comparison.svg",
+  "title": "同一批资料的两种检索方法",
+  "steps": [
+    {
+      "title": "使用同一批资料与问题",
+      "detail": "保持查询和候选范围一致"
+    },
+    {
+      "relation": "comparison",
+      "branches": [
+        {
+          "steps": [
+            {
+              "title": "关键词检索",
+              "detail": "按词项匹配",
+              "color": "gray"
+            },
+            {
+              "title": "选取前十条",
+              "detail": "记录命中位置",
+              "color": "gray"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "title": "语义检索",
+              "detail": "按向量相似度排序",
+              "color": "purple"
+            },
+            {
+              "title": "选取前十条",
+              "detail": "记录命中位置",
+              "color": "purple"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "比较检索结果",
+      "detail": "统计每种方法命中的相关文档数",
+      "color": "teal"
+    }
+  ]
+}

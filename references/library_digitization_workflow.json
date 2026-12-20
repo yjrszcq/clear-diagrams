@@ -1,0 +1,66 @@
+{
+  "type": "flow",
+  "filename": "library_digitization_workflow.svg",
+  "title": "馆藏纸本文献数字化流程",
+  "steps": [
+    {
+      "title": "登记馆藏",
+      "detail": "分配条目编号",
+      "color": "gray"
+    },
+    {
+      "title": "检查纸张",
+      "detail": "标记破损页",
+      "color": "gray"
+    },
+    {
+      "title": "逐页扫描",
+      "detail": "保留彩色原图",
+      "color": "gray"
+    },
+    {
+      "title": "图像校正",
+      "detail": "校直并裁边",
+      "color": "purple"
+    },
+    {
+      "title": "识别文字",
+      "detail": "生成可检索文本",
+      "color": "purple"
+    },
+    {
+      "title": "复核文字",
+      "detail": "比对原页",
+      "color": "purple"
+    },
+    {
+      "title": "编制目录",
+      "detail": "关联章节与页码",
+      "color": "teal"
+    },
+    {
+      "title": "生成阅读版",
+      "detail": "嵌入文字层",
+      "color": "teal"
+    },
+    {
+      "title": "发布馆藏",
+      "detail": "提供检索和预览",
+      "color": "teal"
+    }
+  ],
+  "legend": [
+    {
+      "color": "gray",
+      "label": "采集"
+    },
+    {
+      "color": "purple",
+      "label": "加工"
+    },
+    {
+      "color": "teal",
+      "label": "发布"
+    }
+  ]
+}

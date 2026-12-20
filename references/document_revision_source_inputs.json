@@ -1,0 +1,76 @@
+{
+  "type": "flow",
+  "filename": "document_revision_source_inputs.svg",
+  "title": "三类独立资料进入编辑工作区",
+  "rows": [
+    [
+      {
+        "title": "作者原稿",
+        "detail": "保留段落编号",
+        "color": "gray",
+        "id": "a"
+      },
+      {
+        "title": "编辑批注",
+        "detail": "记录修改建议",
+        "color": "gray",
+        "id": "b"
+      },
+      {
+        "title": "参考资料",
+        "detail": "标明出处",
+        "color": "gray",
+        "id": "c"
+      }
+    ],
+    [
+      {
+        "title": "整理修订材料",
+        "detail": "按来源和段落编号归档",
+        "color": "purple",
+        "id": "d",
+        "span": 2
+      },
+      {
+        "title": "缺少出处",
+        "detail": "标为待核实",
+        "color": "coral",
+        "id": "e"
+      }
+    ],
+    [
+      {
+        "title": "交给编辑复核",
+        "detail": "逐条核对原文和依据",
+        "color": "teal",
+        "id": "f",
+        "span": 2
+      },
+      null
+    ]
+  ],
+  "links": [
+    {
+      "from": [
+        "a",
+        "b",
+        "c"
+      ],
+      "to": "d",
+      "relation": "inputs"
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "line": {
+        "color": "coral",
+        "dashed": true,
+        "arrow": false
+      }
+    },
+    [
+      "d",
+      "f"
+    ]
+  ]
+}

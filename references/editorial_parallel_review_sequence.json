@@ -1,0 +1,95 @@
+{
+  "type": "sequence",
+  "filename": "editorial_parallel_review_sequence.svg",
+  "title": "两位编辑并行核稿",
+  "actors": [
+    {
+      "title": "文字编辑",
+      "color": "teal",
+      "id": "a"
+    },
+    {
+      "title": "投稿系统",
+      "color": "purple",
+      "id": "b"
+    },
+    {
+      "title": "图片编辑",
+      "color": "teal",
+      "id": "c"
+    }
+  ],
+  "events": [
+    {
+      "events": [
+        {
+          "from": "b",
+          "to": "a",
+          "text": "发送正文"
+        },
+        {
+          "from": "b",
+          "to": "c",
+          "text": "发送配图"
+        }
+      ],
+      "group": "分配任务"
+    },
+    {
+      "events": [
+        {
+          "parallel": [
+            {
+              "at": "a",
+              "title": "核对正文",
+              "detail": "检查引用"
+            },
+            {
+              "at": "c",
+              "title": "核对配图",
+              "detail": "检查授权"
+            }
+          ]
+        },
+        {
+          "from": "a",
+          "to": "b",
+          "text": "正文通过",
+          "reply": true,
+          "alongside": {
+            "at": "c",
+            "title": "登记授权记录"
+          }
+        },
+        {
+          "end": "a"
+        },
+        {
+          "from": "c",
+          "to": "b",
+          "text": "配图通过",
+          "reply": true
+        },
+        {
+          "caption": "两项结果均已收到"
+        }
+      ],
+      "group": "并行检查"
+    },
+    {
+      "at": "b",
+      "title": "归档审核记录"
+    }
+  ],
+  "legend": [
+    {
+      "color": "teal",
+      "label": "编辑部"
+    },
+    {
+      "color": "purple",
+      "label": "投稿系统"
+    }
+  ],
+  "group_style": "gray"
+}

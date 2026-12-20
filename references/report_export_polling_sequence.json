@@ -1,0 +1,25 @@
+{
+  "type": "sequence",
+  "filename": "report_export_polling_sequence.svg",
+  "title": "报表导出成功时，页面如何取得下载链接",
+  "desc": "本图只展示有权限且生成成功的场景。页面拿到任务编号后查询两次，第一次仍在生成，第二次取得下载链接。",
+  "actors": [
+    {"id": "page", "title": "报表页面"},
+    {"id": "api", "title": "导出服务", "color": "purple"},
+    {"id": "worker", "title": "后台任务", "color": "teal"}
+  ],
+  "events": [
+    {"from": "page", "to": "api", "text": "提交导出请求"},
+    {"at": "api", "title": "权限通过，创建任务"},
+    {"from": "api", "to": "page", "text": "返回任务编号", "reply": true},
+    {"from": "api", "to": "worker", "text": "派发生成任务"},
+    {"from": "page", "to": "api", "text": "按编号查询进度"},
+    {"from": "api", "to": "page", "text": "仍在生成", "reply": true},
+    {"at": "worker", "title": "完成文件生成"},
+    {"from": "worker", "to": "api", "text": "上报成功及下载链接"},
+    {"from": "page", "to": "api", "text": "再次查询进度"},
+    {"from": "api", "to": "page", "text": "返回下载链接", "reply": true},
+    {"at": "page", "title": "显示下载链接"}
+  ],
+  "note": "示例只展示成功路径。查询次数取决于文件何时生成完毕。"
+}

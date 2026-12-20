@@ -1,0 +1,16 @@
+{
+  "type": "flow",
+  "filename": "dbscan_cluster_expansion_flow.svg",
+  "title": "DBSCAN 如何从一个点扩展出一个簇",
+  "desc": "检查未访问点的邻域密度。对核心点扩展新簇，其他点暂标为噪声。两条路径都回到是否还有未访问点的判断。",
+  "steps": [
+    {"title": "将所有点标记为未访问"},
+    {"id": "pick", "title": "选取一个未访问的点 P", "detail": "将 P 标记为已访问"},
+    {"decision": true, "title": "ε 邻域点数 ≥ MinPts？", "next": "是",
+     "right": {"when": "否", "title": "暂将 P 标为噪声", "color": "coral", "to": "more"}},
+    {"title": "以核心点 P 建立新簇 C", "detail": "将 P 的邻居加入队列", "color": "teal"},
+    {"title": "逐个取出邻居，扩展簇 C", "detail": "吸收未归簇的点，继续搜索新核心点的邻居", "color": "teal", "aside": "↻ 直到队列为空"},
+    {"id": "more", "decision": true, "title": "还有未访问的点？", "loop": {"to": "pick", "when": "是"}, "next": "否"},
+    {"title": "输出每个点的簇标签或噪声标记"}
+  ]
+}

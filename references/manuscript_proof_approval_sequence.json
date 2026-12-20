@@ -1,0 +1,53 @@
+{
+  "type": "sequence",
+  "filename": "manuscript_proof_approval_sequence.svg",
+  "title": "校样确认与发布",
+  "numbered": "all",
+  "actors": [
+    {
+      "id": "author",
+      "title": "作者"
+    },
+    {
+      "id": "editor",
+      "title": "编辑",
+      "color": "purple"
+    },
+    {
+      "id": "publish",
+      "title": "发布系统",
+      "color": "teal"
+    }
+  ],
+  "events": [
+    {
+      "from": "editor",
+      "to": "author",
+      "text": "发送校样"
+    },
+    {
+      "at": "author",
+      "title": "核对修订内容"
+    },
+    {
+      "from": "author",
+      "to": "editor",
+      "text": "确认可以发布",
+      "reply": true
+    },
+    {
+      "from": "editor",
+      "to": "publish",
+      "text": "提交最终版本"
+    },
+    {
+      "at": "publish",
+      "title": "生成文章链接"
+    },
+    {
+      "from": "publish",
+      "to": "author",
+      "text": "发送发布通知"
+    }
+  ]
+}

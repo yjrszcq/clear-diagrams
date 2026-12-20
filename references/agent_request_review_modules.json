@@ -1,0 +1,173 @@
+{
+  "type": "flow",
+  "filename": "agent_request_review_modules.svg",
+  "title": "多模块请求审核与旁路诊断",
+  "modules": {
+    "llm": {
+      "color": "purple",
+      "label": "审查模块的 LLM"
+    },
+    "rules": {
+      "color": "teal",
+      "label": "规则与程序"
+    },
+    "io": {
+      "color": "gray",
+      "label": "输入与执行"
+    },
+    "audit": {
+      "color": "coral",
+      "label": "新增审核环节"
+    }
+  },
+  "rows": [
+    [
+      {
+        "title": "用户任务",
+        "id": "task",
+        "module": "io"
+      },
+      null,
+      {
+        "title": "Agent 实际请求",
+        "id": "req",
+        "module": "io"
+      }
+    ],
+    [
+      {
+        "title": "LLM 任务画像",
+        "detail": "将需求结构化",
+        "id": "profile",
+        "module": "llm"
+      },
+      null,
+      {
+        "title": "数据适配器",
+        "detail": "提取对象、参数与内容",
+        "id": "parse",
+        "module": "rules"
+      }
+    ],
+    [
+      {
+        "title": "请求历史",
+        "detail": "检查上次拒绝原因",
+        "id": "history",
+        "module": "audit"
+      },
+      null,
+      {
+        "title": "LLM 匹配证据",
+        "detail": "识别满足的需求",
+        "id": "match",
+        "module": "llm"
+      }
+    ],
+    [
+      {
+        "title": "当前策略版本",
+        "detail": "应用已验证的更新",
+        "id": "policy",
+        "module": "rules"
+      },
+      {
+        "title": "OPA 裁决",
+        "detail": "作出最终决定",
+        "id": "decide",
+        "module": "rules"
+      },
+      {
+        "title": "LLM 影子建议",
+        "detail": "仅供诊断",
+        "id": "suggest",
+        "module": "llm",
+        "dashed": true
+      }
+    ],
+    [
+      {
+        "title": "抽检与使用审计",
+        "detail": "送交离线复核",
+        "id": "audit",
+        "module": "audit"
+      },
+      {
+        "title": "受控执行",
+        "detail": "绑定版本，执行后复查",
+        "id": "run",
+        "module": "io"
+      },
+      {
+        "title": "离线分歧队列",
+        "detail": "比较两种结果",
+        "id": "queue",
+        "module": "io"
+      }
+    ],
+    [
+      null,
+      {
+        "title": "Agent 收到结果",
+        "id": "result",
+        "module": "io"
+      },
+      null
+    ]
+  ],
+  "links": [
+    [
+      "task",
+      "profile"
+    ],
+    [
+      "req",
+      "parse"
+    ],
+    [
+      "parse",
+      "match"
+    ],
+    {
+      "from": "history",
+      "to": "decide",
+      "route": "hv"
+    },
+    {
+      "from": "profile",
+      "to": "decide",
+      "route": "hv"
+    },
+    {
+      "from": "match",
+      "to": "decide",
+      "route": "hv"
+    },
+    [
+      "policy",
+      "decide"
+    ],
+    [
+      "decide",
+      "run"
+    ],
+    [
+      "run",
+      "result"
+    ],
+    [
+      "run",
+      "audit"
+    ],
+    {
+      "from": "match",
+      "to": "suggest",
+      "line": "dashed"
+    },
+    {
+      "from": "suggest",
+      "to": "queue",
+      "line": "dashed"
+    }
+  ]
+}

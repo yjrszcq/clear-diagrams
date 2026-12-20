@@ -1,0 +1,16 @@
+{
+  "type": "flow",
+  "filename": "report_export_workflow.svg",
+  "title": "报表导出何时可下载",
+  "desc": "无权限时不创建任务。有权限时返回任务编号，后台生成文件。生成成功后才可下载，失败时显示原因。",
+  "steps": [
+    {"title": "提交报表导出请求"},
+    {"decision": true, "title": "有导出权限？", "next": "是",
+      "right": {"when": "否", "title": "提示无权限", "detail": "不创建任务", "color": "coral"}},
+    {"title": "创建任务并返回编号", "detail": "请求已受理，文件尚未就绪", "color": "purple"},
+    {"title": "后台生成报表文件"},
+    {"decision": true, "title": "文件生成成功？", "next": "是",
+      "right": {"when": "否", "title": "显示失败原因", "detail": "没有下载链接", "color": "coral"}},
+    {"title": "显示下载链接", "detail": "用户可以下载报表", "color": "teal"}
+  ]
+}

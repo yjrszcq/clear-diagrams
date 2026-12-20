@@ -1,0 +1,22 @@
+{
+  "type": "flow",
+  "filename": "manuscript_review_publication_workflow.svg",
+  "title": "稿件从投稿到发布的流程",
+  "desc": "编辑审稿后，可直接通过、退稿或请作者修改。修改后的稿件要再次审阅。通过后，正文与配图都准备好才能发布。",
+  "steps": [
+    {"title": "作者提交稿件"},
+    {"id": "review", "title": "编辑审稿", "detail": "核对事实与栏目要求", "color": "purple"},
+    {
+      "title": "审稿结果如何？",
+      "left": {"when": "返修", "title": "作者修改稿件", "detail": "按意见逐项修订", "color": "coral", "back": "review", "return_label": "重新提交"},
+      "right": {"when": "退稿", "title": "告知退稿原因", "detail": "本次投稿结束", "color": "red"},
+      "next": "通过"
+    },
+    {"title": "准备发布", "detail": "正文与配图并行处理", "color": "purple"},
+    {"branches": [
+      {"steps": [{"title": "校对正文", "detail": "确认标题与正文无误", "color": "teal"}]},
+      {"steps": [{"title": "检查配图", "detail": "确认授权与图片说明", "color": "teal"}]}
+    ]},
+    {"title": "发布文章", "detail": "正文和配图均已就绪", "color": "teal"}
+  ]
+}

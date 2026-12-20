@@ -1,0 +1,13 @@
+{
+  "type": "flow",
+  "filename": "kmeans_assignment_update_flow.svg",
+  "title": "K-means 如何交替更新分组和中心",
+  "desc": "先选定 k 个中心。保持中心不变，为每个点选择最近的中心。保持分组不变，重新计算各簇均值。只要中心仍在移动，就重新分配数据点。",
+  "steps": [
+    {"title": "选定 k，初始化 k 个中心", "detail": "随机选点，或用 k-means++"},
+    {"id": "assign", "title": "分配 · 把每个点归到最近的中心", "detail": "固定中心，调整分组", "color": "teal"},
+    {"title": "更新 · 将中心移到簇内点的均值", "detail": "固定分组，调整中心", "color": "purple"},
+    {"decision": true, "title": "中心还在移动？", "loop": {"when": "是", "to": "assign"}, "next": "否"},
+    {"title": "输出每个点的簇标签和 k 个中心"}
+  ]
+}

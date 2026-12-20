@@ -1,0 +1,61 @@
+{
+  "type": "flow",
+  "filename": "prompt_sanitization_boundary_flow.svg",
+  "title": "提示净化与信任边界",
+  "steps": [
+    {
+      "title": "接收原始提示"
+    },
+    {
+      "title": "识别敏感词并标注类型"
+    },
+    {
+      "branches": [
+        {
+          "steps": [
+            {
+              "title": "格式敏感",
+              "detail": "保留原始格式",
+              "color": "purple"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "title": "数值敏感",
+              "detail": "对数值加噪",
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "title": "非敏感",
+              "detail": "保持原文"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "合并净化后的提示",
+      "boundary": "信任边界"
+    },
+    {
+      "title": "外部模型处理",
+      "detail": "返回净化后的回答",
+      "color": "coral",
+      "boundary": "信任边界"
+    },
+    {
+      "title": "本地还原",
+      "detail": "恢复可逆替换的内容",
+      "color": "purple"
+    },
+    {
+      "title": "返回最终回答"
+    }
+  ]
+}

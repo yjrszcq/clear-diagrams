@@ -1,0 +1,83 @@
+{
+  "type": "flow",
+  "filename": "manuscript_revision_comparison.svg",
+  "title": "比较两个版本并独立校验",
+  "rows": [
+    [
+      {
+        "title": "初稿",
+        "detail": "原始版本",
+        "color": "gray",
+        "id": "a"
+      },
+      {
+        "title": "提取段落",
+        "detail": "按章节分组",
+        "color": "teal",
+        "id": "b"
+      },
+      {
+        "title": "比较修改范围",
+        "detail": "列出增删的段落",
+        "color": "gray",
+        "id": "c",
+        "tall": 2,
+        "center": true
+      }
+    ],
+    [
+      {
+        "title": "修订稿",
+        "detail": "作者提交",
+        "color": "purple",
+        "id": "d"
+      },
+      {
+        "title": "提取段落",
+        "detail": "按章节分组",
+        "color": "teal",
+        "id": "e"
+      },
+      null
+    ]
+  ],
+  "links": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "d",
+      "e"
+    ],
+    {
+      "from": "b",
+      "to": "c",
+      "route": "hvh"
+    },
+    {
+      "from": "e",
+      "to": "c",
+      "route": "hvh"
+    }
+  ],
+  "footer": [
+    {
+      "panel": "独立验证 · 检查差异是否可重现",
+      "steps": [
+        {
+          "title": "载入初稿",
+          "color": "gray"
+        },
+        {
+          "title": "应用修订记录",
+          "color": "teal"
+        },
+        {
+          "title": "与修订稿比对",
+          "color": "gray"
+        }
+      ]
+    }
+  ]
+}

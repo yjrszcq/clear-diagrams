@@ -1,0 +1,113 @@
+{
+  "type": "flow",
+  "filename": "document_search_offline_online_workflow.svg",
+  "title": "本地应用与检索服务的协作",
+  "lanes": [
+    {
+      "title": "本地应用",
+      "span": 2
+    },
+    {
+      "title": "检索服务"
+    }
+  ],
+  "rows": [
+    {
+      "phase": "离线阶段 · 建立索引",
+      "cells": [
+        {
+          "title": "整理原文",
+          "detail": "按章节拆分",
+          "color": "teal",
+          "id": "a"
+        },
+        {
+          "title": "生成索引条目",
+          "detail": "保留文档编号",
+          "color": "teal",
+          "id": "b"
+        },
+        {
+          "title": "保存索引",
+          "detail": "按批次更新",
+          "color": "coral",
+          "id": "c"
+        }
+      ]
+    },
+    {
+      "divider": true,
+      "phase": "在线阶段 · 查找资料",
+      "cells": [
+        {
+          "title": "输入问题",
+          "detail": "选择资料范围",
+          "color": "teal",
+          "id": "d"
+        },
+        {
+          "title": "构造查询",
+          "detail": "附上筛选条件",
+          "color": "teal",
+          "id": "e"
+        },
+        {
+          "title": "检索索引",
+          "detail": "计算相关度",
+          "color": "coral",
+          "id": "f"
+        }
+      ]
+    },
+    [
+      {
+        "title": "展示结果",
+        "detail": "附原文链接",
+        "color": "teal",
+        "id": "i"
+      },
+      {
+        "title": "加载原文",
+        "detail": "按编号取回段落",
+        "color": "teal",
+        "id": "h"
+      },
+      {
+        "title": "返回匹配项",
+        "detail": "按相关度排序",
+        "color": "coral",
+        "id": "j"
+      }
+    ]
+  ],
+  "links": [
+    [
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "c"
+    ],
+    [
+      "d",
+      "e"
+    ],
+    [
+      "e",
+      "f"
+    ],
+    [
+      "f",
+      "j"
+    ],
+    [
+      "j",
+      "h"
+    ],
+    [
+      "h",
+      "i"
+    ]
+  ]
+}

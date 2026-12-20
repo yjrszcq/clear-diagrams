@@ -1,0 +1,87 @@
+{
+  "type": "flow",
+  "filename": "manuscript_quality_review_pipeline.svg",
+  "title": "三路检查与出版前复核",
+  "steps": [
+    {
+      "title": "收集定稿文件"
+    },
+    {
+      "branches": [
+        {
+          "steps": [
+            {
+              "title": "正文",
+              "detail": "核对事实",
+              "color": "teal"
+            },
+            {
+              "title": "编辑签字"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "title": "配图",
+              "detail": "检查授权",
+              "color": "teal"
+            },
+            {
+              "title": "美术签字"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "title": "版面",
+              "detail": "核对页码",
+              "color": "teal"
+            },
+            {
+              "title": "排版签字"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "汇总三项检查结果"
+    },
+    {
+      "panel": "出版前复核",
+      "steps": [
+        {
+          "title": "合并修订",
+          "detail": "锁定稿件版本",
+          "color": "gray"
+        },
+        {
+          "title": "生成校样",
+          "detail": "提交作者复核",
+          "color": "gray"
+        },
+        {
+          "title": "确认签样",
+          "detail": "记录确认时间",
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "title": "发布签样版本",
+      "color": "teal"
+    }
+  ],
+  "legend": [
+    {
+      "color": "teal",
+      "label": "编辑部"
+    },
+    {
+      "color": "gray",
+      "label": "出版团队"
+    }
+  ]
+}

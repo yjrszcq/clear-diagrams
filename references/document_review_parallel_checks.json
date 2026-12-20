@@ -1,0 +1,109 @@
+{
+  "type": "flow",
+  "filename": "document_review_parallel_checks.svg",
+  "title": "两种复核方法",
+  "rows": [
+    [
+      {
+        "title": "提交定稿",
+        "id": "src",
+        "span": 4
+      }
+    ],
+    [
+      {
+        "title": "检查格式",
+        "detail": "按模板检查",
+        "color": "purple",
+        "id": "auto",
+        "span": 2
+      },
+      {
+        "title": "核对事实",
+        "detail": "逐项比照原文",
+        "color": "teal",
+        "id": "human",
+        "span": 2
+      }
+    ],
+    [
+      {
+        "title": "样式",
+        "color": "purple",
+        "id": "a"
+      },
+      {
+        "title": "页码",
+        "color": "purple",
+        "id": "b"
+      },
+      {
+        "title": "数据",
+        "color": "teal",
+        "id": "c"
+      },
+      {
+        "title": "引用",
+        "color": "teal",
+        "id": "d"
+      }
+    ],
+    [
+      {
+        "title": "合并两份复核意见",
+        "id": "all",
+        "span": 4
+      }
+    ]
+  ],
+  "groups": [
+    {
+      "title": "自动检查",
+      "members": [
+        "auto",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "title": "人工检查",
+      "members": [
+        "human",
+        "c",
+        "d"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "src",
+      "to": [
+        "auto",
+        "human"
+      ]
+    },
+    {
+      "from": "auto",
+      "to": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "from": "human",
+      "to": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "from": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "to": "all"
+    }
+  ]
+}

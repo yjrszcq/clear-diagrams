@@ -1,0 +1,28 @@
+{
+  "type": "sequence",
+  "group_style": "dashed",
+  "filename": "manuscript_revision_sequence.svg",
+  "title": "稿件返修一次后发布的时序",
+  "desc": "作者通过投稿系统提交初稿，编辑要求返修。作者提交修订稿，编辑复审通过并发布，系统把文章链接发给作者。",
+  "actors": [
+    {"id": "author", "title": "作者"},
+    {"id": "system", "title": "投稿系统", "color": "purple"},
+    {"id": "editor", "title": "编辑", "color": "teal"}
+  ],
+  "events": [
+    {"from": "author", "to": "system", "text": "提交初稿"},
+    {"from": "system", "to": "editor", "text": "分派审稿任务"},
+    {"at": "editor", "title": "核对事实与栏目要求"},
+    {"group": "返修一轮", "events": [
+      {"from": "editor", "to": "system", "text": "填写修改意见"},
+      {"from": "system", "to": "author", "text": "转交修改意见"},
+      {"at": "author", "title": "按意见修订稿件", "color": "coral"},
+      {"from": "author", "to": "system", "text": "提交修订稿"},
+      {"from": "system", "to": "editor", "text": "通知复审"}
+    ]},
+    {"at": "editor", "title": "复审通过", "detail": "核对正文与配图"},
+    {"from": "editor", "to": "system", "text": "发布文章"},
+    {"from": "system", "to": "editor", "text": "返回发布结果", "reply": true},
+    {"from": "system", "to": "author", "text": "发送文章链接"}
+  ]
+}

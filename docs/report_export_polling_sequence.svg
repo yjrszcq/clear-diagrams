@@ -1,0 +1,57 @@
+<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="报表导出成功时，页面如何取得下载链接" xmlns="http://www.w3.org/2000/svg" role="img" width="680" height="614" viewBox="0 0 680 614">
+  <title>报表导出成功时，页面如何取得下载链接</title>
+  <desc>本图只展示有权限且生成成功的场景。页面拿到任务编号后查询两次，第一次仍在生成，第二次取得下载链接。</desc>
+  <rect width="100%" height="100%" fill="white" />
+  <g>
+    <path d="M121.333 66 L121.333 558" stroke="#999999" fill="none" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
+    <path d="M340 66 L340 558" stroke="#999999" fill="none" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
+    <path d="M558.667 66 L558.667 558" stroke="#999999" fill="none" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
+  </g>
+  <g>
+    <rect x="41.33333333333333" y="22.0" width="160" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="121.33333333333333" y="48.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">报表页面</text>
+    <rect x="260.0" y="22.0" width="160" height="44" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340.0" y="48.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">导出服务</text>
+    <rect x="478.66666666666663" y="22.0" width="160" height="44" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="558.6666666666666" y="48.76" fill="#085041" font-size="14" font-weight="500" text-anchor="middle">后台任务</text>
+    <rect x="184.16666666666666" y="78.0" width="93" height="16" fill="white" />
+    <text x="230.66666666666666" y="90.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">① 提交导出请求</text>
+    <path d="M121.333 99 L337 99" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M331 95 L337 99 L331 103" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="260.0" y="122.0" width="160" height="32" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340.0" y="142.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">权限通过，创建任务</text>
+    <rect x="184.16666666666666" y="168.0" width="93" height="16" fill="white" />
+    <text x="230.66666666666666" y="180.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">② 返回任务编号</text>
+    <path d="M340 189 L124.333 189" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
+    <path d="M130.333 193 L124.333 189 L130.333 185" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="402.8333333333333" y="210.0" width="93" height="16" fill="white" />
+    <text x="449.3333333333333" y="222.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">③ 派发生成任务</text>
+    <path d="M340 231 L555.667 231" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M549.667 227 L555.667 231 L549.667 235" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="178.16666666666666" y="252.0" width="105" height="16" fill="white" />
+    <text x="230.66666666666666" y="264.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">④ 按编号查询进度</text>
+    <path d="M121.333 273 L337 273" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M331 269 L337 273 L331 277" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="196.66666666666666" y="294.0" width="68" height="16" fill="white" />
+    <text x="230.66666666666666" y="306.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑤ 仍在生成</text>
+    <path d="M340 315 L124.333 315" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
+    <path d="M130.333 319 L124.333 315 L130.333 311" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="478.66666666666663" y="338.0" width="160" height="32" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="558.6666666666666" y="358.08" fill="#0f6e56" font-size="12" font-weight="400" text-anchor="middle">完成文件生成</text>
+    <rect x="384.3333333333333" y="384.0" width="130" height="16" fill="white" />
+    <text x="449.3333333333333" y="396.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑥ 上报成功及下载链接</text>
+    <path d="M558.667 405 L343 405" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M349 409 L343 405 L349 401" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="184.16666666666666" y="426.0" width="93" height="16" fill="white" />
+    <text x="230.66666666666666" y="438.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑦ 再次查询进度</text>
+    <path d="M121.333 447 L337 447" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M331 443 L337 447 L331 451" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="184.16666666666666" y="468.0" width="93" height="16" fill="white" />
+    <text x="230.66666666666666" y="480.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑧ 返回下载链接</text>
+    <path d="M340 489 L124.333 489" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
+    <path d="M130.333 493 L124.333 489 L130.333 485" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="41.33333333333333" y="512.0" width="160" height="32" rx="6" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="121.33333333333333" y="532.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">显示下载链接</text>
+    <text x="340.0" y="589.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">示例只展示成功路径。查询次数取决于文件何时生成完毕。</text>
+  </g>
+</svg>

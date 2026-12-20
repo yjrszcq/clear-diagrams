@@ -1,0 +1,77 @@
+{
+  "type": "flow",
+  "filename": "safe_cam_merge_feedback_flow.svg",
+  "title": "Safe-CAM 如何根据合并历史调整概率",
+  "modules": {
+    "new": {
+      "color": "purple",
+      "label": "Safe-CAM 新增"
+    },
+    "base": {
+      "color": "white",
+      "label": "原版 CAM 流程"
+    }
+  },
+  "steps": [
+    {
+      "title": "选取待淘汰的 token t",
+      "detail": "缓存超出预算 B",
+      "module": "base"
+    },
+    {
+      "title": "计算基础合并概率 P_base",
+      "detail": "依据注意力显著性",
+      "module": "base"
+    },
+    {
+      "title": "γ_h = 1 / (1 + η·H_h)",
+      "detail": "根据该头的历史合并次数计算折扣",
+      "id": "discount",
+      "module": "new"
+    },
+    {
+      "title": "P_final = clamp(P_base·γ_h, 0, 1)",
+      "detail": "合并次数越多，概率越低",
+      "module": "new"
+    },
+    {
+      "title": "按 P_final 随机采样",
+      "detail": "每个注意力头独立决定",
+      "module": "base",
+      "right": {
+        "title": "合并到保留的 token",
+        "detail": "计数 H_h ← H_h + 1",
+        "module": "new",
+        "when": "合并",
+        "back": "discount",
+        "return_label": "计数反馈",
+        "return_line": {
+          "color": "purple",
+          "dashed": true
+        }
+      },
+      "next": "不合并"
+    },
+    {
+      "title": "直接淘汰 t",
+      "detail": "不叠加到其他 token",
+      "module": "base"
+    }
+  ],
+  "footer": [
+    "↻ 对每个注意力头、每个待淘汰的 token 重复",
+    {
+      "title": "当 η = 0.1 时，同一基础概率会得到不同折扣",
+      "cards": [
+        {
+          "title": "已合并 100 次",
+          "detail": "γ ≈ 0.09，合并概率大幅下降"
+        },
+        {
+          "title": "已合并 5 次",
+          "detail": "γ ≈ 0.67，保留约三分之二的概率"
+        }
+      ]
+    }
+  ]
+}
