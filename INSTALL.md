@@ -52,8 +52,9 @@ Use the actual directory printed by the installer. The following commands verify
 ```bash
 skill="$HOME/.agents/skills/clear-diagrams"
 check_dir="$(mktemp -d)"
-grep -x 'name: clear-diagrams' "$skill/SKILL.md"
-test -s "$skill/scripts/render.py" && test -s "$skill/LICENSE"
+grep -x 'name: clear-diagrams' "$skill/SKILL.md" || exit 1
+grep -x 'license: MIT' "$skill/SKILL.md" || exit 1
+test -s "$skill/scripts/render.py" && test -s "$skill/LICENSE" || exit 1
 for plan in report_export_workflow report_export_polling_sequence; do
   python3 "$skill/scripts/render.py" "$skill/references/$plan.json" --formats svg --out-dir "$check_dir" || exit 1
   test -s "$check_dir/$plan.svg" || exit 1

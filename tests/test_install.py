@@ -64,6 +64,7 @@ class InstallTest(unittest.TestCase):
         self.call("--harness", "shared", "--source", str(ROOT), pipe=True)
         self.assertEqual({p.name for p in self.target.iterdir()},
                          {"SKILL.md", "LICENSE", "scripts", "references"})
+        self.assertIn("license: MIT", (self.target/"SKILL.md").read_text().split("---")[1])
         self.assertIn("Already up to date", self.call("--harness", "shared"))
         self.assertFalse((self.home / ".local/state").exists())
         subprocess.run(["python3", str(self.target/"scripts/render.py"),

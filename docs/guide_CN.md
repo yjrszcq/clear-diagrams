@@ -118,6 +118,8 @@ python3 scripts/render.py references/report_export_polling_sequence.json --out-d
 python3 scripts/render.py references/kmeans.json --formats png --scale 3 --out-dir outputs
 ```
 
+直接打开 SVG 时，图形会随窗口等比缩放并居中显示。`viewBox` 确定图形的宽高比和 PNG 导出的基准尺寸。
+
 只需矢量图和源码时，使用 `--formats svg,source`，即可在没有 PNG 转换工具的环境中生成 SVG、JSON 和 Python。默认格式为 `svg,png,source`。`--scale` 设置 PNG 像素倍率，取正整数，默认值为 2。省略 `--out-dir` 时输出到计划所在目录。若只想写入一个指定文件，在计划路径后直接传入以 `.svg` 或 `.png` 结尾的路径，与 `--out-dir` 互斥。
 
 修改自己的图时，复制相近的 JSON，改写 `filename`、标题、节点和关系。脚本读取结构化计划，理解原文和选择内容的工作由 Agent 完成。

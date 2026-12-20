@@ -169,7 +169,10 @@ class Canvas:
                 h+=18
             h+=18
         h=footer(self,h,plan)
-        self.svg.attrib.update(width=str(self.width),height=str(h),viewBox=f'0 0 {self.width} {h}')
+        # Let standalone viewers fit the whole diagram to their viewport.
+        # The viewBox supplies the aspect ratio when embedded in a document.
+        self.svg.attrib.update(width="100%", viewBox=f'0 0 {self.width} {h}',
+                               preserveAspectRatio="xMidYMid meet")
         for i,(l,t,r,b,s) in enumerate(self.bounds):
             check(l>=0 and r<=self.width and t>=0 and b<=h, f"文字超出画布 {s}")
             for x,y,u,v,q in self.bounds[:i]:
@@ -567,7 +570,9 @@ def flow(p):
         sizes=[max(size(v['title'],14),size(v.get('detail','')))+56 for s in steps for branch in s.get('branches',[]) for v in branch['steps']]
         colwidth=min(194,max(sizes+[136]))
     width=max(680,72+colwidth*count,left+right+margin*2)
-    cx=min(max(width//2,left+margin),width-right-margin)
+    # Center side branches with the main path. A lone loop keeps its main axis.
+    axis = (width + left - right) / 2 if any(used) else width // 2
+    cx=min(max(axis,left+margin),width-right-margin)
     if count:
         width=max(width,2*(max(left,right)+22))
         cx=width//2
@@ -1082,6 +1087,12 @@ def sequence(p):
     return c.finish(math.ceil(end+20),p)
 
 
+def canvas_size(root):
+    """Logical SVG units, independent of the viewer and raster scale."""
+    _, _, width, height = root.attrib['viewBox'].split()
+    return int(width), int(height)
+
+
 def balanced_flow(p):
     """Compare measured layouts for serial chains, without breaking splits or loops."""
     mode=p.pop('layout','auto')
@@ -1095,16 +1106,13 @@ def balanced_flow(p):
     keys=[s.get('id',f'item_{i}') for i,s in enumerate(steps)]
     check(len(set(keys))==len(keys),"串行节点的 id 重复")
     n=len(steps)
-    def measure(svg):
-        tree=ET.fromstring(svg)
-        return int(tree.get('width')),int(tree.get('height'))
     def score(w,h,turns,extra):
         # Penalize long edges, wasted area, extra wraps, and frequent changes of direction.
         return max(w,h)+.20*math.sqrt(w*h)+245*abs(math.log(w/h))+24*turns+32*extra
     options=[]
     if mode=='auto' or n==1:
         svg=flow(p)
-        w,h=measure(svg)
+        w,h=canvas_size(ET.fromstring(svg))
         content_w=min(w,90+max(max(size(s['title'],14),size(s.get('detail',''))) for s in steps))
         options.append((score(content_w,h,0,0),svg))
     for cols in range(2,min(n,5)+1):
@@ -1117,7 +1125,7 @@ def balanced_flow(p):
         alt={k:v for k,v in p.items() if k!='steps'}
         alt.update(rows=rows,links=[list(pair) for pair in zip(keys,keys[1:])])
         svg=grid(alt)
-        w,h=measure(svg)
+        w,h=canvas_size(ET.fromstring(svg))
         extra=max(0,svg.count(b'<text ')-sum(1+('detail' in s) for s in steps))
         # Avoid a final row consisting of one isolated node if there is a comparable fit.
         penalty=80 if n%cols==1 else 0
@@ -1157,7 +1165,12 @@ def png_bytes(svg, scale):
     import subprocess
     import struct
     root = ET.fromstring(svg)
-    expected = tuple(int(root.get(k))*scale for k in ('width','height'))
+    width, height = canvas_size(root)
+    expected = width * scale, height * scale
+    # Rasterizers need a concrete viewport. Size a private copy only.
+    root.attrib.update(width=str(width), height=str(height))
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    svg = ET.tostring(root, encoding='utf-8')
     def validate(data):
         check(data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) > 24 and
               struct.unpack('>II',data[16:24]) == expected, "PNG 尺寸异常")

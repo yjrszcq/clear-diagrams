@@ -1,46 +1,46 @@
-<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="When can a report be downloaded?" xmlns="http://www.w3.org/2000/svg" role="img" width="680" height="560" viewBox="0 0 680 560">
+<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="When can a report be downloaded?" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" viewBox="0 0 680 560" preserveAspectRatio="xMidYMid meet">
   <title>When can a report be downloaded?</title>
   <desc>Permission is required to create a job. Only a successful job produces a download link.</desc>
   <rect width="100%" height="100%" fill="white" />
   <g />
   <g>
-    <rect x="110.0" y="24.0" width="300" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="260" y="50.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Request a report export</text>
-    <path d="M260 68 L260 95" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M264 89 L260 95 L256 89" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <polygon points="260,98.0 390.0,138.0 260,178.0 130.0,138.0" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="260" y="142.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Export allowed?</text>
-    <rect x="460.0" y="110.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="550.0" y="133.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">Access denied</text>
-    <text x="550.0" y="152.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">No job created</text>
-    <path d="M390 138 L457 138" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M451 134 L457 138 L451 142" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="425.0" y="131.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">No</text>
-    <path d="M260 178 L260 205" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M264 199 L260 205 L256 199" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="270" y="197.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">Yes</text>
-    <rect x="110.0" y="208.0" width="300" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="260" y="231.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">Create job and return ID</text>
-    <text x="260" y="250.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">The file is still pending</text>
-    <path d="M260 264 L260 291" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M264 285 L260 291 L256 285" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="110.0" y="294.0" width="300" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="260" y="320.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Generate the report file</text>
-    <path d="M260 338 L260 365" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M264 359 L260 365 L256 359" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <polygon points="260,368.0 390.0,408.0 260,448.0 130.0,408.0" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="260" y="412.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Export succeeded?</text>
-    <rect x="460.0" y="380.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="550.0" y="403.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">Show the error</text>
-    <text x="550.0" y="422.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">No download link</text>
-    <path d="M390 408 L457 408" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M451 404 L457 408 L451 412" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="425.0" y="401.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">No</text>
-    <path d="M260 448 L260 475" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M264 469 L260 475 L256 469" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="270" y="467.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">Yes</text>
-    <rect x="110.0" y="478.0" width="300" height="56" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="260" y="501.76" fill="#085041" font-size="14" font-weight="500" text-anchor="middle">Show the download link</text>
-    <text x="260" y="520.08" fill="#0f6e56" font-size="12" font-weight="400" text-anchor="middle">The user can now save the report</text>
+    <rect x="75.0" y="24.0" width="300" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="50.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Request a report export</text>
+    <path d="M225 68 L225 95" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 89 L225 95 L221 89" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="225.0,98.0 355.0,138.0 225.0,178.0 95.0,138.0" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="142.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Export allowed?</text>
+    <rect x="425.0" y="110.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="515.0" y="133.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">Access denied</text>
+    <text x="515.0" y="152.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">No job created</text>
+    <path d="M355 138 L422 138" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M416 134 L422 138 L416 142" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="390.0" y="131.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">No</text>
+    <path d="M225 178 L225 205" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 199 L225 205 L221 199" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="235.0" y="197.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">Yes</text>
+    <rect x="75.0" y="208.0" width="300" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="231.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">Create job and return ID</text>
+    <text x="225.0" y="250.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">The file is still pending</text>
+    <path d="M225 264 L225 291" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 285 L225 291 L221 285" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="75.0" y="294.0" width="300" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="320.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Generate the report file</text>
+    <path d="M225 338 L225 365" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 359 L225 365 L221 359" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="225.0,368.0 355.0,408.0 225.0,448.0 95.0,408.0" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="412.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Export succeeded?</text>
+    <rect x="425.0" y="380.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="515.0" y="403.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">Show the error</text>
+    <text x="515.0" y="422.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">No download link</text>
+    <path d="M355 408 L422 408" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M416 404 L422 408 L416 412" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="390.0" y="401.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">No</text>
+    <path d="M225 448 L225 475" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 469 L225 475 L221 469" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="235.0" y="467.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">Yes</text>
+    <rect x="75.0" y="478.0" width="300" height="56" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="501.76" fill="#085041" font-size="14" font-weight="500" text-anchor="middle">Show the download link</text>
+    <text x="225.0" y="520.08" fill="#0f6e56" font-size="12" font-weight="400" text-anchor="middle">The user can now save the report</text>
   </g>
 </svg>

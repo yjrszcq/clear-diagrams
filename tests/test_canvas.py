@@ -1,0 +1,59 @@
+"""Viewport and raster geometry for both diagram families."""
+import json
+from pathlib import Path
+import struct
+import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree as ET
+
+from scripts import render
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def drawing(filename):
+    return render.render(json.loads((ROOT / "references" / filename).read_text()))
+
+
+class CanvasTest(unittest.TestCase):
+    def test_responsive_viewport(self):
+        for folder in ("references", "docs"):
+            for path in (ROOT / folder).glob("*.json"):
+                with self.subTest(plan=path.name):
+                    svg = render.render(json.loads(path.read_text()))
+                    root = ET.fromstring(svg)
+                    self.assertEqual(root.get("width"), "100%")
+                    self.assertIsNone(root.get("height"))
+                    self.assertEqual(root.get("preserveAspectRatio"), "xMidYMid meet")
+                    x, y, w, h = map(int, root.get("viewBox").split())
+                    self.assertEqual((x, y), (0, 0))
+                    self.assertTrue(w > 0 and h > 0)
+                    preview = ROOT / "docs" / json.loads(path.read_text())["filename"]
+                    if preview.exists():
+                        self.assertEqual(preview.read_bytes(), svg)
+
+    def test_centered_layout(self):
+        for name in ("report_export_workflow.json", "report_export_polling_sequence.json"):
+            root = ET.fromstring(drawing(name))
+            boxes = root.findall(".//{*}rect[@rx]")
+            left = min(float(b.get("x")) for b in boxes)
+            right = max(float(b.get("x")) + float(b.get("width")) for b in boxes)
+            self.assertAlmostEqual(left + right, render.canvas_size(root)[0])
+
+    def test_fixed_raster_copy(self):
+        svg = drawing("report_export_polling_sequence.json")
+        for scale in (1, 2, 3):
+            # Capture the converter input without depending on an installed PNG backend.
+            header = b"\x89PNG\r\n\x1a\n" + bytes(8) + struct.pack(">II", 680*scale, 614*scale) + bytes(9)
+            with patch("shutil.which", return_value="/mock"), patch("subprocess.run") as run:
+                run.return_value.returncode = 0
+                run.return_value.stdout = header
+                self.assertEqual(render.png_bytes(svg, scale), header)
+                raster = ET.fromstring(run.call_args.kwargs["input"])
+                self.assertEqual((raster.get("width"), raster.get("height")), ("680", "614"))
+                self.assertEqual(raster.get("viewBox"), ET.fromstring(svg).get("viewBox"))
+                self.assertEqual(ET.fromstring(svg).get("width"), "100%")
+
+
+if __name__ == "__main__":
+    unittest.main()

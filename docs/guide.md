@@ -118,13 +118,15 @@ python3 scripts/render.py docs/report_export_polling_sequence_en.json --out-dir 
 python3 scripts/render.py references/kmeans.json --formats png --scale 3 --out-dir outputs
 ```
 
+When opened directly, SVG files scale to fit the window and stay centered without stretching. The `viewBox` defines the diagram’s aspect ratio and the base size for PNG export.
+
 Use `--formats svg,source` to export SVG, JSON and Python without a PNG converter. The default is `svg,png,source`. Set `--scale` to a positive integer for PNG resolution (default 2). Without `--out-dir`, the files go next to the plan. To write a single file, pass a path ending in `.svg` or `.png` after the plan instead of using `--out-dir`.
 
 Copy a similar plan and edit its `filename`, title, nodes and relationships. The renderer reads structured JSON. The agent interprets the source material and decides what belongs in the plan.
 
 ## Planning the content
 
-Start with the question the reader should be able to answer. The [planning reference](../references/planning.md) gives detailed criteria and examples in Chinese.
+Start with the question the reader should be able to answer. The [planning reference](../references/planning.md) gives detailed criteria and worked examples.
 
 | Step | Decision | Report export example |
 | --- | --- | --- |
@@ -179,7 +181,7 @@ The renderer checks fields, references, text bounds and some routing conflicts. 
 2. Trace success, failure, skipped and repeated paths. Do the outcomes match the source? When does the recipient learn the result?
 3. Inspect SVG and PNG at their intended sizes. Look for clipped text, ambiguous lines, inconsistent module colors and excess whitespace.
 
-To adjust agent behavior, start with [SKILL.md](../SKILL.md) and the [planning reference](../references/planning.md) in Chinese. For geometry or export behavior, see [scripts/render.py](../scripts/render.py).
+To adjust agent behavior, start with [SKILL.md](../SKILL.md) and the [planning reference](../references/planning.md). For geometry or export behavior, see [scripts/render.py](../scripts/render.py).
 
 ## License
 
