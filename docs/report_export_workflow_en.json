@@ -1,0 +1,16 @@
+{
+  "type": "flow",
+  "filename": "report_export_workflow_en.svg",
+  "title": "When can a report be downloaded?",
+  "desc": "Permission is required to create a job. Only a successful job produces a download link.",
+  "steps": [
+    {"title": "Request a report export"},
+    {"decision": true, "title": "Export allowed?", "next": "Yes",
+      "right": {"when": "No", "title": "Access denied", "detail": "No job created", "color": "coral"}},
+    {"title": "Create job and return ID", "detail": "The file is still pending", "color": "purple"},
+    {"title": "Generate the report file"},
+    {"decision": true, "title": "Export succeeded?", "next": "Yes",
+      "right": {"when": "No", "title": "Show the error", "detail": "No download link", "color": "coral"}},
+    {"title": "Show the download link", "detail": "The user can now save the report", "color": "teal"}
+  ]
+}

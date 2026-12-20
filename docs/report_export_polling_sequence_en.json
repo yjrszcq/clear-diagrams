@@ -1,0 +1,25 @@
+{
+  "type": "sequence",
+  "filename": "report_export_polling_sequence_en.svg",
+  "title": "How the page gets the download link",
+  "desc": "The first poll returns a pending status. The second returns a download link.",
+  "actors": [
+    {"id": "page", "title": "Reports page"},
+    {"id": "api", "title": "Export service", "color": "purple"},
+    {"id": "worker", "title": "Worker", "color": "teal"}
+  ],
+  "events": [
+    {"from": "page", "to": "api", "text": "Request export"},
+    {"at": "api", "title": "Access granted. Create job."},
+    {"from": "api", "to": "page", "text": "Return job ID", "reply": true},
+    {"from": "api", "to": "worker", "text": "Dispatch job"},
+    {"from": "page", "to": "api", "text": "Poll by job ID"},
+    {"from": "api", "to": "page", "text": "Still processing", "reply": true},
+    {"at": "worker", "title": "Finish file"},
+    {"from": "worker", "to": "api", "text": "Report success and link"},
+    {"from": "page", "to": "api", "text": "Poll again"},
+    {"from": "api", "to": "page", "text": "Return download link", "reply": true},
+    {"at": "page", "title": "Show download link"}
+  ],
+  "note": "This example needs two polls. The actual count depends on when the file is ready."
+}
