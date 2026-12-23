@@ -2,6 +2,7 @@
   "type": "sequence",
   "filename": "editorial_parallel_review_sequence.svg",
   "title": "两位编辑并行核稿",
+  "desc": "投稿系统把正文和配图分发给两位编辑并行检查，收到双方通过的消息后归档审核记录。",
   "actors": [
     {
       "title": "文字编辑",

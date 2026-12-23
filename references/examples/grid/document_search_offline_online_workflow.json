@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "document_search_offline_online_workflow.svg",
   "title": "本地应用与检索服务的协作",
+  "desc": "离线时本地应用准备索引并交给检索服务保存。在线时提交查询，服务返回匹配项，本地加载原文并展示链接。",
   "lanes": [
     {
       "title": "本地应用",

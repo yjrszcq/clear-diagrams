@@ -7,7 +7,7 @@ Use the same `filename`, `title`, `desc`, [theme, legend and note](presentation.
 Copy the [login server](../examples/structure/server_login_structure.json). Use `"type":"structure"` and an ordered `parts` array. Put an external user beside the system. Place owned components inside its `parts`. Nest at most three container levels.
 
 - A leaf takes a title and optional detail, color or module, dashes and badges as in a flow box.
-- A container takes a title, optional color or module and another nonempty `parts` list. Use solid module styles on containers.
+- A container takes a title, optional color or module and another nonempty `parts` list. Set `style` on each container. Use `solid` for a filled boundary (default), `dashed` for a logical grouping or `shaded` for a fill without a border. Use `none` to retain the heading only when no visible boundary is needed.
 - At the root or inside a container, `axis` is `row` by default. Choose `column` for vertical stacks. Set `connected` to true only for a directed chain among those siblings. The default draws containment alone. An incoming external arrow stops at the container edge. Internal arrows are independent.
 - For many crossing dependencies use a [grid](grid.md). For the chronological exchange use a [sequence](sequence.md).
 

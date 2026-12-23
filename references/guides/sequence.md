@@ -28,7 +28,7 @@ Choose the treatment by interaction scope. Keep actors, conditions and message o
 - **Dashed frame.** For a local loop, retry, optional interaction or other bounded fragment use `"group_style":"dashed"`. Name its scope or exit condition. See [revision loop](../examples/sequence/sequence.json).
 - **Gray bands.** For successive phases or rounds use `"group_style":"gray"`. Each group has a centered title and pale background separated by whitespace. See [parallel review](../examples/sequence/editorial_parallel_review_sequence.json).
 
-A group looks like `{"group":"Round 1 · Check source","events":[{"at":"service","title":"Check source"}]}`. The top-level `group_style` accepts `dashed`, `gray` and `none`. The last hides titles and frames while retaining events. Move critical conditions into messages, a `caption` or a `note` before hiding titles. Override a group with its own `style`. The older `frame` and `band` forms explicitly select dashed and gray treatments.
+A group looks like `{"group":"Round 1 · Check source","events":[{"at":"service","title":"Check source"}]}`. The top-level `group_style` accepts `dashed`, `solid`, `shaded` (also `gray`) and `none`. Use `solid` for an outlined phase. The `none` setting hides titles and frames while retaining events. Move critical conditions into messages, a `caption` or a `note` before hiding titles. Override a group with its own `style`. The older `frame` and `band` forms explicitly select dashed and gray treatments.
 
 ## Complex interactions
 

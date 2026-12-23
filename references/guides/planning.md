@@ -4,7 +4,7 @@ Work from the reader's question to verified facts, a concise mechanism, relation
 
 ## Define the question and scope
 
-Write one thing the reader should be able to explain. For K-means, a newcomer should be able to say what changes each round and why another round might be needed. Add a likely misconception as a second test. Does reassignment start by choosing random centers again?
+Draft the question and a one-sentence answer in the reader's vocabulary. Identify the entry, the key change, the outcome and one plausible misreading. Use the answer as a draft for `desc`. Keep the working notes out of the figure. For K-means, a newcomer should be able to say what changes each round and why another round might be needed. Add a likely misconception as a second test. Does reassignment start by choosing random centers again?
 
 | Reader's goal | Emphasize | Details to move out of the main path |
 | --- | --- | --- |
@@ -59,7 +59,9 @@ Work backward from the result to its prerequisites, then retell the process from
 | Subprocess | Does it have its own inputs, state, iterations or failures? | Remove neighbors from a queue and expand a cluster |
 | Omit | Does it duplicate earlier text or fall outside the question? | Empty End box after a concrete result |
 
-**Test a merge by removing one step.** Explain why later steps can proceed, when they cannot and how failure is handled. If an answer changes, restore the step or make the condition explicit in a neighboring node. A long chain of “then” and “finally” inside a box usually deserves separate nodes.
+**Test the value of each box.** Hide one node. Can the reader still identify what changed, what must happen before the next step, and what would change the outcome? Keep a node for a new state, handoff, independent failure or branch that matters to the question. Move a method into a subtitle, a noncausal example into a note, and a separate question into another view if scope allows. Remove repetition. If an overview grows beyond one or two decisions, trace the longest path and consider extracting a complete subprocess. Keep necessary decisions visible.
+
+When merging steps, preserve prerequisites and failure handling. If a box needs a chain of “then” and “finally” clauses, split it into separate actions.
 
 ### Explain what changes
 
@@ -104,9 +106,11 @@ The [export workflow](../examples/flow/report_export_workflow.json) answers when
 
 Start with four or five essential changes and two or three colors as a readability target. Keep additional roles and states if their removal changes the answer. Give a group one color meaning across every view and add a legend for non-obvious categories. Avoid decorative icons. Use sentence case, retain proper names and abbreviations, and aim for subtitles of about five words. Shorten wording before relying on wrapping.
 
+Use parallel phrasing within a lane. For example, use “Collect samples”, “Check quality” and “Publish results”. Use nouns for components and short questions for decisions. In Chinese, try two to eight characters for routine action titles. Retain technical names, units and meaningful qualifications even if longer. Keep the same term throughout the figure and its source text.
+
 List titles or messages in reading order. Replace “Process” with a specific action such as “Check progress by job ID”. Replace “Result” with the actual output, such as “Download link”. Keep identifiers, model versions, jobs and actor names consistent. Give subtitles additional information.
 
-Read titles alone. Once they tell the story, choose the [flowchart](flow.md) or [sequence](sequence.md) format. Keep likely misunderstandings close to the relevant action. Move supplementary context to [legends and notes](presentation.md). SVG `title` and `desc` aid accessibility. Make essential conditions visible too.
+Read titles alone. Once they tell the story, choose the [flowchart](flow.md), [sequence](sequence.md) or [illustration](illustrations.md) format. Keep likely misunderstandings close to the relevant action. Move supplementary context to [legends and notes](presentation.md). SVG `title` and `desc` aid accessibility. Make essential conditions visible too.
 
 For a planning-only request deliver a brief table like the following or a valid unrendered JSON plan. For a finished figure, render it without exposing working notes.
 
@@ -116,7 +120,7 @@ For a planning-only request deliver a brief table like the following or a valid 
 
 ## Test counterexamples
 
-Read the preview first as a newcomer. Then compare each claim with its source.
+Give the preview a quick first pass without the source. Can you find the entry, main change and outcome in roughly ten seconds? For a sequence, identify who initiates the exchange and who learns the result. For a structure, identify the outer boundary and what belongs inside. If the answer is unclear, simplify competing labels and clarify the reading order. This is a self-check. Claim a reader test only if someone actually performed one. Then compare each claim with its source.
 
 | Check | Exercise | Correction |
 | --- | --- | --- |

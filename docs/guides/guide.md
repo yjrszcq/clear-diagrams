@@ -140,6 +140,8 @@ Browse `references/examples/flow/` for main paths and branches, `grid/` for grid
 
 ## Planning the content
 
+Write the reader’s question and a one-sentence answer. Try removing a step. Merge or omit it if readers can still explain each essential change, decision and outcome. Use parallel wording for related actions. Give a new reader ten seconds to identify the main path.
+
 Start with the question the reader should be able to answer. The [planning reference](../../references/guides/planning.md) gives detailed criteria and worked examples.
 
 | Step | Decision | Report export example |
@@ -172,6 +174,10 @@ Start with the question the reader should be able to answer. The [planning refer
 
 In a sequence diagram, actor colors show responsibility and background groups show which interactions belong together. Choose [no grouping](../../references/examples/sequence/manuscript_proof_approval_sequence.json) for a short exchange, a [dashed frame](../../references/examples/sequence/sequence.json) for a loop or [gray sections](../../references/examples/sequence/editorial_parallel_review_sequence.json) for multiple rounds. Preserve message order and conditions when changing styles.
 
+For serial steps, the default `auto` compares layouts. In a wrapped layout, if color changes coincide exactly with row breaks, each phase starts on the left. Choose `"layout":"row-major"` for left-to-right rows or `"layout":"snake"` for a continuous chain that turns at each row end. Branches and loops keep their routing.
+
+Grid groups, structure containers and sequence `group` events accept `style` values of `solid`, `dashed`, `shaded` or `none`. With `none`, only structure containers retain their headings. Set `group_style` to change the sequence default. To explain a special path alongside module colors, add `"line_legend":[{"color":"gray","dashed":true,"label":"Advisory only"}]`.
+
 ### Corner badges
 
 A check can apply to several stages, and a stage can require multiple checks. Add `"badges":[1,2]` to a rectangular node to place two circles in that order along its top-right edge. In this example the typeset proof needs both checks. The numbers refer to the cards below.
@@ -180,7 +186,7 @@ A check can apply to several stages, and a stage can require multiple checks. Ad
 
 [Editable JSON](../../references/examples/flow/manuscript_review_badges_en.json) · [Badge options](../../references/guides/presentation.md#corner-badges)
 
-Badges default to purple. Override the color with `"badge_color":"teal"`. Add `{"badge":true,"color":"purple","label":"Check ID"}` to a custom legend for a matching circle. Sequence actors and local actions also support badges. Messages retain their own chronological numbering.
+Wide IDs use a capsule to keep text at 12 px. Badges default to purple. Override the color with `"badge_color":"teal"`. Add `{"badge":true,"color":"purple","label":"Check ID"}` to a custom legend for a matching circle. Sequence actors and local actions also support badges. Messages retain their own chronological numbering.
 
 ## Editing and exporting
 
@@ -198,6 +204,14 @@ Keep the matching JSON and Python files together. After editing the JSON, run `p
 With `--out-dir`, identical outputs are reused and changed sets get suffixes such as `_v2` and `_v3`. An explicit single output path is written directly. Save edits in the plan for future renders. Manual SVG changes do not flow back into JSON.
 
 ## Review
+
+Give the figure a short `title` and explain key decisions and outcomes in `desc` without relying on color. Run `--check` for a JSON report without writing files. Missing descriptions trigger a warning. Failed checks return a nonzero exit code. With automatic themes, the check targets at least 4.5∶1 text contrast on both light and dark backgrounds.
+
+```bash
+python3 scripts/render.py references/examples/flow/kmeans.json --check --width-mm 170 --min-pt 8
+```
+
+This example tests an 8 pt minimum at 170 mm. Use the publisher’s values or omit both print options for screens. Increasing PNG resolution leaves type size unchanged at a fixed print width. Set `"theme":"grayscale"` on a copy of the plan and review labels, line patterns and the caption at publication size. Contrast checks use reference backgrounds for transparent figures. Check the actual background after embedding.
 
 The renderer checks fields, references, text bounds and some routing conflicts. Check the source facts and the final images yourself.
 

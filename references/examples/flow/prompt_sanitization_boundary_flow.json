@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "prompt_sanitization_boundary_flow.svg",
   "title": "提示净化与信任边界",
+  "desc": "本地按敏感类型处理提示，跨越信任边界交给外部模型。收到回答后只还原可逆替换的内容。",
   "steps": [
     {
       "title": "接收原始提示"

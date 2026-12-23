@@ -2,6 +2,7 @@
   "type": "sequence",
   "filename": "manuscript_proof_approval_sequence.svg",
   "title": "校样确认与发布",
+  "desc": "编辑发送校样，作者核对并确认后，编辑提交最终版本。发布系统生成链接并通知作者。",
   "numbered": "all",
   "actors": [
     {

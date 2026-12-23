@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "library_digitization_workflow.svg",
   "title": "馆藏纸本文献数字化流程",
+  "desc": "登记、检查并扫描纸本文献，校正图像、识别并复核文字，再编制目录、生成阅读版并发布。",
   "steps": [
     {
       "title": "登记馆藏",
@@ -52,15 +53,15 @@
   "legend": [
     {
       "color": "gray",
-      "label": "采集"
+      "label": "采集（登记到扫描）"
     },
     {
       "color": "purple",
-      "label": "加工"
+      "label": "加工（校正到复核）"
     },
     {
       "color": "teal",
-      "label": "发布"
+      "label": "发布（编目到上线）"
     }
   ]
 }

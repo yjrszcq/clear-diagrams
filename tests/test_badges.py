@@ -11,7 +11,9 @@ def draw(plan):
 
 
 def badges(root):
-    return root.findall(".//{*}circle[@r='10']")
+    return [e for e in root.iter() if
+            (e.tag.endswith("}circle") and e.get("r")=="10") or
+            (e.tag.endswith("}rect") and e.get("rx")=="10" and e.get("height")=="20")]
 
 
 class BadgeTest(unittest.TestCase):

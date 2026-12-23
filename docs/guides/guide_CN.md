@@ -140,6 +140,8 @@ python3 scripts/render.py references/examples/flow/kmeans.json --formats png --s
 
 ## 图序如何规划内容
 
+先写下读者的问题，再用一句话回答。试着删掉一个步骤，如果读者仍能解释关键变化、判断条件和最终结果，就可以合并或省略它。用同样的句式写同级动作，给陌生读者十秒钟，看他能否复述主线。
+
 规划的起点是读者看完能回答的问题。下面是从材料到可渲染计划的六个步骤，完整判据和案例见 [内容规划方法](../../references/guides/planning.md)。
 
 | 步骤 | 要做的判断 | 报表导出示例 |
@@ -172,6 +174,10 @@ python3 scripts/render.py references/examples/flow/kmeans.json --formats png --s
 
 时序图中，角色颜色表示谁负责，背景分组表示交互范围。短场景可用[不分组](../../references/examples/sequence/manuscript_proof_approval_sequence.json)，局部循环用[虚线框](../../references/examples/sequence/sequence.json)，多轮交互用[浅灰分区](../../references/examples/sequence/editorial_parallel_review_sequence.json)。切换样式时要保留消息顺序和必要条件。
 
+纯串行流程默认由 `auto` 比较布局。折行时，若配色变化恰好对应每一处换行，下一阶段从左侧开始。也可用 `"layout":"row-major"` 让每行都从左到右读，或用 `"layout":"snake"` 让连续步骤在行尾就近衔接。分支和循环保留原有走向。
+
+网格分组、结构图容器和时序图的 `group` 可以用 `style` 选择实线框 `solid`、虚线框 `dashed`、底色 `shaded` 或无框 `none`。无框时仅结构图保留容器标题。时序图也可以用顶层 `group_style` 统一设置。若线型另有含义，可用 `"line_legend":[{"color":"gray","dashed":true,"label":"仅供参考"}]` 在模块图例后追加说明。
+
 ### 右上角编号
 
 同一项检查可以对应多个阶段，一个阶段也可以同时涉及多项检查。在矩形节点里写 `"badges":[1,2]`，两个圆形角标就会按顺序排在右上边线上。下图中，复核排版稿时要同时检查事实和版式。编号与下方的检查项目一一对应。
@@ -180,7 +186,7 @@ python3 scripts/render.py references/examples/flow/kmeans.json --formats png --s
 
 [查看示例 JSON](../../references/examples/flow/manuscript_review_badges.json) · [角标参数（英文）](../../references/guides/presentation.md#corner-badges)
 
-默认角标为紫色，用 `"badge_color":"teal"` 可改为青绿色。自定义图例中加入 `{"badge":true,"color":"purple","label":"检查编号"}` 即可显示同色圆形。时序图的参与者和本地操作框也支持角标，消息仍按发生顺序单独编号。
+角标文字保持 12 px，较宽的编号会自动扩展为胶囊形。默认角标为紫色，用 `"badge_color":"teal"` 可改为青绿色。自定义图例中加入 `{"badge":true,"color":"purple","label":"检查编号"}` 即可显示同色圆形。时序图的参与者和本地操作框也支持角标，消息仍按发生顺序单独编号。
 
 ## 输出与修改
 
@@ -198,6 +204,14 @@ python3 scripts/render.py references/examples/flow/kmeans.json --formats png --s
 通过 `--out-dir` 自动命名时，内容一致就复用，修订版按整组文件递增为 `_v2`、`_v3`。显式指定单个输出文件路径会直接写入该文件。手工改动 SVG 不会同步到 JSON，后续需要重绘时应把改动保留在源文件中。
 
 ## 验收
+
+用 `title` 标明主题，用 `desc` 说明关键选择和结果，让读者不看颜色也能理解图意。运行 `--check` 只输出 JSON 报告，不写入文件。缺少描述会提示警告，检查失败会返回非零退出码。自动主题会分别检查浅色和深色下文字与背景的对比度，目标至少为 4.5∶1。
+
+```bash
+python3 scripts/render.py references/examples/flow/kmeans.json --check --width-mm 170 --min-pt 8
+```
+
+这里按 170 毫米成图宽度和 8 磅最小字号验收，实际数值以投稿要求为准。只查屏幕显示时可省略两个印刷参数。固定印刷宽度后，增加 PNG 倍率不会让字变大。用 `"theme":"grayscale"` 在计划副本上生成灰度校样，按最终尺寸核对标签、线型与图注。透明背景的对比度检查采用参考底色，嵌入文档后还需复查。
 
 脚本可以检查字段、引用、文字范围和部分连线冲突。它无法判断需求本身是否正确，也无法代替对实际成图的检查。交付前重点核对三件事。
 

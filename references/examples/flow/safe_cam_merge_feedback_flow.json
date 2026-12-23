@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "safe_cam_merge_feedback_flow.svg",
   "title": "Safe-CAM 如何根据合并历史调整概率",
+  "desc": "每个注意力头根据历史合并次数下调合并概率。若合并则更新计数并反馈给后续计算，否则直接淘汰该 token。",
   "modules": {
     "new": {
       "color": "purple",

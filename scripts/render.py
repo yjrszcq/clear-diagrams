@@ -50,12 +50,31 @@ for key, values in {
     DARK.update(zip(COLORS[key], values))
 
 
+def luminance(color):
+    rgb=color[1:]
+    if len(rgb)==3:
+        rgb="".join(ch*2 for ch in rgb)
+    channels=[int(rgb[i:i+2],16)/255 for i in (0,2,4)]
+    linear=[v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in channels]
+    return sum(a*b for a,b in zip(linear,(.2126,.7152,.0722)))
+
+
+def grayscale(color):
+    y=luminance(color)
+    value=12.92*y if y<=.0031308 else 1.055*y**(1/2.4)-.055
+    return "#"+f"{round(value*255):02x}"*3
+
+
 def apply_theme(svg, plan):
     theme = plan.get("theme", "auto")
     bg = plan.get("background", "auto")
-    check(theme in ("auto", "light", "dark"), "theme 可选 auto、light、dark")
+    check(theme in ("auto", "light", "dark", "grayscale"), "未知的 theme")
     check(bg in ("auto", "transparent", "white", "dark"), "未知的 background")
-    if bg in PAPER:
+    if theme=="grayscale":
+        check(bg!="dark", "灰度校样使用浅色背景")
+        if bg=="auto":
+            bg="white"
+    elif bg in PAPER:
         fixed = "light" if bg == "white" else "dark"
         check(theme in ("auto", fixed), "背景与文字主题不匹配")
         theme = fixed
@@ -63,6 +82,12 @@ def apply_theme(svg, plan):
     svg.set("data-background", bg)
     rules = set()
     for node in svg.iter():
+        if theme=="grayscale":
+            for attr in ("fill","stroke"):
+                color=node.get(attr,"")
+                if color.startswith("#"):
+                    node.set(attr,grayscale(color))
+            continue
         if node.get("data-fixed"):
             continue
         for attr in ("fill", "stroke"):
@@ -153,7 +178,7 @@ def element(parent, tag, **attrs):
 class BadgeRow:
     """Ordered cross-references on a box. Layout state lives on the plan copy."""
     radius = 10
-    pitch = 24
+    gap = 4
 
     def __init__(self, values, color):
         self.inset = False
@@ -165,21 +190,30 @@ class BadgeRow:
         check(len(set(self.labels)) == len(self.labels), "同一节点的 badges 请勿重复")
         check(isinstance(color, str) and color in COLORS, "未知的 badge_color")
         self.color = color
+        self.widths = [max(20, size(label,12)+8) for label in self.labels]
 
     @property
     def minimum_width(self):
-        return 32 + (len(self.labels)-1)*self.pitch
+        return 12 + sum(self.widths) + (len(self.labels)-1)*self.gap
 
     def positions(self, right):
-        return [right - 18 - i*self.pitch for i in reversed(range(len(self.labels)))]
+        edge = right-8
+        centers = []
+        for width in reversed(self.widths):
+            centers.append(edge-width/2)
+            edge -= width+self.gap
+        return centers[::-1]
 
     def draw(self, c, xs, y):
         fill, stroke, _, ink = COLORS[self.color]
-        for x, label in zip(xs, self.labels):
-            element(c.layer, "circle", cx=x, cy=y, r=self.radius, fill=fill,
-                    stroke=stroke, stroke_width=.5)
-            px = 12 if len(label) == 1 else min(10, 16 * 10 // size(label, 10))
-            c.text(x, y, label, px, ink)
+        for x, label, width in zip(xs, self.labels, self.widths):
+            if width == self.radius*2:
+                element(c.layer, "circle", cx=x, cy=y, r=self.radius, fill=fill,
+                        stroke=stroke, stroke_width=.5)
+            else:
+                element(c.layer, "rect", x=x-width/2, y=y-self.radius, width=width,
+                        height=2*self.radius, rx=self.radius, fill=fill, stroke=stroke, stroke_width=.5)
+            c.text(x, y, label, 12, ink)
 
 
 class BadgeWidthError(ValueError):
@@ -197,6 +231,24 @@ def near_segment(x, y, segment, clearance):
     return math.hypot(x-a-t*dx,y-b-t*dy) < clearance
 
 
+def crosses(segment, rect):
+    """Clip a segment to an open rectangle. Touching its edge is allowed."""
+    start,end=segment
+    low,high=0,1
+    for axis in (0,1):
+        a,b=start[axis],end[axis]
+        left,right=rect[axis]+1e-6,rect[axis+2]-1e-6
+        if a==b:
+            if not left<a<right:
+                return False
+        else:
+            u,v=sorted(((left-a)/(b-a),(right-a)/(b-a)))
+            low,high=max(u,low),min(v,high)
+            if low>=high:
+                return False
+    return True
+
+
 class Canvas:
     def __init__(self, plan, width):
         self.width = width
@@ -209,6 +261,7 @@ class Canvas:
         self.under = element(self.svg,'g')
         self.layer = element(self.svg,'g')
         self.bounds = []
+        self.nodes = []
         self.gaps=[]
         self.lines=[]
         self.tips=[]
@@ -267,7 +320,10 @@ class Canvas:
             du,dv = points[1][0]-u,points[1][1]-v
             length = math.hypot(du,dv)
             check(length>gap, "连线起点空间不足")
-            points[0]=(u+gap*du/length,v+gap*dv/length)
+            # Diagonals only connect adjacent rows. Measure the clearance
+            # perpendicular to the card edge so shallow arrowheads stay outside.
+            scale=abs(dv) if du and dv else length
+            points[0]=(u+gap*du/scale,v+gap*dv/scale)
         x,y = points[-1]
         a,b = points[-2]
         dx,dy = (x>a)-(x<a),(y>b)-(y<b)
@@ -278,7 +334,8 @@ class Canvas:
         layer = self.under if under else self.layer
         if arrow:
             check(abs(x-a)+abs(y-b)>=10, '箭头空间不足')
-            x,y = x-4*dx,y-4*dy
+            offset=5/abs(dy) if dx and dy else 4
+            x,y = x-offset*dx,y-offset*dy
             points[-1]=(x,y)
         def path(pts, dashed=False):
             self.strokes.extend(zip(pts,pts[1:]))
@@ -297,9 +354,10 @@ class Canvas:
         for row, xs, y in self.badges:
             pad = row.radius + 2
             if not row.inset and any(
-                any(near_segment(x,y,seg,pad) for seg in self.strokes) or
-                any(l < x+pad and r > x-pad and t < y+pad and b > y-pad
-                    for l,t,r,b,_ in self.bounds) for x in xs
+                any(near_segment(x,y,seg,half+2) for seg in self.strokes) or
+                any(l < x+half+2 and r > x-half-2 and t < y+pad and b > y-pad
+                    for l,t,r,b,_ in self.bounds)
+                for x,half in zip(xs, (width/2 for width in row.widths))
             ):
                 row.inset = True
                 retry = True
@@ -334,6 +392,15 @@ class Canvas:
             check(l>=0 and r<=self.width and t>=0 and b<=h, f"文字超出画布 {s}")
             for x,y,u,v,q in self.bounds[:i]:
                 check(r<=x or u<=l or b<=y or v<=t, f"文字过近 {s!r} 和 {q!r}")
+        for i,(l,t,r,b,title) in enumerate(self.nodes):
+            check(0<=l<r<=self.width and 0<=t<b<=h, f"节点超出画布 {title}")
+            for x,y,u,v,other in self.nodes[:i]:
+                check(r<=x or u<=l or b<=y or v<=t,f"节点重叠 {title!r} 和 {other!r}")
+        obstacles=self.nodes+self.bounds
+        for segment in self.strokes:
+            for rect in obstacles:
+                if crosses(segment,rect):
+                    raise ValueError(f"连线 {segment} 穿过节点或文字 {rect[4]!r}")
         ET.indent(self.svg)
         out = ET.tostring(self.svg, encoding="utf-8")
         ET.fromstring(out)
@@ -367,7 +434,9 @@ class Box:
     def draw(self,c,x,cy,h=None,rx=8):
         h=h or self.h
         fill,stroke,title,detail=COLORS[self.color]
-        c.gaps.append((x-self.w/2,cy-h/2,x+self.w/2,cy+h/2))
+        rect=(x-self.w/2,cy-h/2,x+self.w/2,cy+h/2)
+        c.gaps.append(rect)
+        c.nodes.append((*rect,self.title[0]))
         element(c.layer,'rect',x=x-self.w/2,y=cy-h/2,width=self.w,height=h,rx=rx,
                 fill=fill,stroke=stroke,stroke_width=.5,stroke_dasharray="4 3" if self.dashed else "none")
         if self.badges:
@@ -415,6 +484,12 @@ def prepare(plan):
     resolve(p)
     if modules and 'legend' not in p:
         p['legend']=list(modules.values())
+    if 'line_legend' in p:
+        legend=p.setdefault('legend',[])
+        check(isinstance(legend,list),"line_legend 不能与隐藏图例同时使用")
+        for entry in items(p.pop('line_legend')):
+            fields(entry,'label color dashed arrow')
+            legend.append(dict(entry,line=True))
     return p
 
 
@@ -428,10 +503,18 @@ def wire(style):
     return dict(color=WIRE_COLORS[key],dash=style.get('dashed',False),arrow=style.get('arrow',True))
 
 
-def frame_rect(c,x,y,w,h,shade=False):
+def group_style(value):
+    if value=="gray":
+        return "shaded"
+    check(value in ("solid","dashed","shaded","none"),"未知分组样式")
+    return value
+
+
+def frame_rect(c,x,y,w,h,style="dashed"):
+    shaded=style=="shaded"
     return element(c.under,'rect',x=x,y=y,width=w,height=h,rx=10,
-                   fill='#f5f5f5' if shade else 'none',stroke='none' if shade else '#aaaaaa',
-                   stroke_width=.65,stroke_dasharray='4 4')
+                   fill='#f5f5f5' if shaded else 'none',stroke='none' if shaded else '#999999',
+                   stroke_width=.65,stroke_dasharray='4 4' if style=="dashed" else 'none')
 
 
 def caption(c,y,text,bold=False,align='middle'):
@@ -452,7 +535,9 @@ def draw_legend(c,y,entries):
     rows=[[]]
     used=0
     for item in items(entries):
-        fields(item,'label color dashed line badge')
+        fields(item,'label color dashed line badge arrow')
+        if 'arrow' in item:
+            check(item.get('line') and type(item['arrow']) is bool,'arrow 仅用于线形图例')
         if 'badge' in item:
             check(item['badge'] is True and not item.get('line') and not item.get('dashed'),
                   "圆形图例请单独使用 badge: true")
@@ -469,7 +554,7 @@ def draw_legend(c,y,entries):
             key=o['color']
             check(key in COLORS,f"未知图例颜色 {key}")
             if o.get('line'):
-                c.line([(x,y+8),(x+32,y+8)],dash=o.get('dashed',False),color=WIRE_COLORS[key])
+                c.line([(x,y+8),(x+32,y+8)],arrow=o.get('arrow',True),dash=o.get('dashed',False),color=WIRE_COLORS[key])
                 dx=42
             else:
                 fill,stroke,*_=COLORS[key]
@@ -642,6 +727,7 @@ class Decision:
         fill,stroke,title,_=COLORS[self.color]
         dx,dy=self.w/2,self.h/2
         c.content_bottom=max(c.content_bottom,cy+dy)
+        c.nodes.append((x-dx,cy-dy,x+dx,cy+dy,self.title))
         element(c.layer,'polygon',points=f'{x},{cy-dy} {x+dx},{cy} {x},{cy+dy} {x-dx},{cy}',
                 fill=fill,stroke=stroke,stroke_width=.5,stroke_dasharray="4 3" if self.dashed else "none")
         c.text(x,cy,self.title,14,title,True)
@@ -831,7 +917,7 @@ def flow(p):
     return c.finish(y+26,p)
 
 
-def grid(p):
+def grid(p, row_major=False):
     """Logical rows and lanes. Compute positions, frame bounds, ports and orthogonal routes."""
     fields(p,COMMON+'rows links lanes groups')
     rows=items(p['rows'])
@@ -880,6 +966,10 @@ def grid(p):
     margin=40
     if n>=4:
         gaps=[64 if j in breaks else 32 for j in range(n-1)]
+    if any(group.get('style')!='none' for group in p.get('groups',[])):
+        gaps=[max(g,48) for g in gaps]
+    if row_major:
+        gaps=[60 if n<=3 else 40]*(n-1)
     ideal=max([max(size(o['title'],14),size(o.get('detail','')))+26
                for o in cells.values() if o.get('span',1)==1]+[112])
     bw=max(min(158,ideal),(680-sum(gaps)-2*margin)//n)
@@ -892,15 +982,17 @@ def grid(p):
     starts={}
     groups=[]
     for group in p.get('groups',[]):
-        fields(group,'members title')
+        fields(group,'members title style')
+        style=group_style(group.get('style','dashed'))
         members=items(group['members'])
         pos=[places[k] for k in members]
         first=min(v[0] for v in pos)
         last=max(v[1] for v in pos)
         x0,x1=xbounds(min(v[2] for v in pos),max(v[3] for v in pos))
+        if style=='none': continue
         heading=wrap(group['title'],x1-x0,14) if group.get('title') else []
         starts[first]=max(starts.get(first,0),len(heading)*20+20)
-        groups.append((first,last,x0,x1,heading))
+        groups.append((first,last,x0,x1,heading,style))
     boxes={}
     heights=[40]*len(rows)
     for key,(i,j,a,b) in places.items():
@@ -919,7 +1011,7 @@ def grid(p):
     tops=[]
     bottoms=[]
     for i,row in enumerate(rows):
-        if i: y+=32 if len(rows)>6 else 44
+        if i: y+=72 if row_major else (32 if len(rows)>6 else 44)
         if isinstance(row,dict):
             if row.get('divider') or row.get('boundary'):
                 check(i>0,'分隔线应从第二行开始')
@@ -932,13 +1024,13 @@ def grid(p):
         y+=heights[i]
         bottoms.append(y)
         if any(end==i for _,end,*_ in groups):
-            y+=14
+            y+=20
     for a,b,_ in lanespec:
         x0,x1=xbounds(a,b)
-        frame_rect(c,x0-16,40,x1-x0+32,y-20)
-    for first,last,x0,x1,heading in groups:
-        start=tops[first]-14-len(heading)*20
-        frame_rect(c,x0-12,start,x1-x0+24,bottoms[last]+14-start)
+        frame_rect(c,x0-20,40,x1-x0+40,y-20)
+    for first,last,x0,x1,heading,style in groups:
+        start=tops[first]-20-len(heading)*20
+        frame_rect(c,x0-20,start,x1-x0+40,bottoms[last]+20-start,style)
         for m,t in enumerate(heading):
             c.text(x0,start+18+20*m,t,14,'#222',True,'start')
     rects={}
@@ -960,13 +1052,13 @@ def grid(p):
               "汇合与分发只允许一端为节点列表")
         def edge(k,upper):
             l,t,r,b=rects[k]
-            for i,j,x0,x1,title in groups:
+            for i,j,x0,x1,title,_ in groups:
                 if not title or l<x0 or r>x1:
                     continue
                 if upper and t==tops[i] and root!=k and rects[root][3]<t:
-                    t-=14+20*len(title)
+                    t-=20+20*len(title)
                 if not upper and b==bottoms[j] and rects[root][1]>b:
-                    b+=14
+                    b+=20
             return (l+r)/2,t if upper else b
         x,y0=edge(root,not split)
         pts=[edge(k,split) for k in keys]
@@ -1023,16 +1115,7 @@ def grid(p):
         return (x+r)/2,(t+b)/2
     def clear(points):
         obstacles=list(rects.values())+[v[:4] for v in c.bounds]
-        for (x,t),(r,b) in zip(points,points[1:]):
-            for l,a,h,z in obstacles:
-                if x!=r and t!=b:
-                    u,v=sorted(((l-x)/(r-x),(h-x)/(r-x)))
-                    q,w=sorted(((a-t)/(b-t),(z-t)/(b-t)))
-                    if max(0,u,q)<min(1,v,w): return False
-                    continue
-                if min(x,r)<h and max(x,r)>l and min(t,b)<z and max(t,b)>a:
-                    return False
-        return True
+        return not any(crosses(seg,rect) for seg in zip(points,points[1:]) for rect in obstacles)
     def ports(key,axis,link,src):
         # Offset separate branches only when several links enter the same side.
         x,y=midpoint(key)
@@ -1126,8 +1209,7 @@ def grid(p):
 
 def sequence(p):
     fields(p,COMMON+'actors events numbered group_style')
-    group_style=p.get('group_style','gray')
-    check(group_style in ('gray','dashed','none'),"group_style 可选 gray、dashed、none")
+    default_style=group_style(p.get('group_style','gray'))
     actors=items(p['actors'],2)
     n=len(actors)
     def event_count(events):
@@ -1170,12 +1252,12 @@ def sequence(p):
         for ev in items(group):
             if 'group' in ev:
                 fields(ev,'group events style')
-                style=ev.get('style',group_style)
-                check(style in ('gray','dashed','none'),"style 可选 gray、dashed、none")
+                style=group_style(ev.get('style',default_style))
                 if style=='none':
                     y=events(ev['events'],y,level)
                     continue
-                ev={'band' if style=='gray' else 'frame':ev['group'],'events':ev['events']}
+                ev={'band' if style=='shaded' else 'frame':ev['group'],'events':ev['events']}
+                if style=='solid': ev['style']=style
             if 'end' in ev:
                 fields(ev,'end')
                 who=ev['end']
@@ -1185,7 +1267,7 @@ def sequence(p):
             if 'band' in ev:
                 fields(ev,'band events')
                 start=y+2
-                rect=frame_rect(c,8,start,width-16,0,True)
+                rect=frame_rect(c,8,start,width-16,0,'shaded')
                 y=start+18
                 for s in wrap(ev['band'],width-60,14):
                     c.text(width/2,y,s,14,'#222222',True,mask=True)
@@ -1215,12 +1297,13 @@ def sequence(p):
                 y+=6
                 continue
             if 'frame' in ev:
-                fields(ev,'frame events')
+                fields(ev,'frame events style')
+                check(ev.get('style','dashed') in ('dashed','solid'),'frame 支持 dashed 和 solid')
                 pad=12+level*9
                 check(pad<min(centers.values())-ws/2-2,"嵌套框过深，请拆分阶段")
                 start=y+4
                 frame=element(c.under,'rect',x=pad,y=start,width=width-pad*2,rx=8,
-                              fill='none',stroke='#999999',stroke_width=.7,stroke_dasharray='5 4')
+                              fill='none',stroke='#999999',stroke_width=.7,stroke_dasharray='none' if ev.get('style')=='solid' else '5 4')
                 y=start+18
                 for s in wrap(ev['frame'],width-2*pad-32):
                     c.text(pad+14,y,s,anchor="start",mask=True)
@@ -1295,13 +1378,14 @@ class Parts:
         self.gap = 60 if self.connected else 28
         self.children = []
         self.depth = depth
+        self.style = group_style(spec.get("style","solid"))
         self.color = spec.get("color", "gray")
         check(self.color in COLORS, "未知的容器颜色")
         parts = items(spec["parts"])
         nested = any("parts" in part for part in parts)
         for part in parts:
             if "parts" in part:
-                fields(part, "title color parts connected axis")
+                fields(part, "title color parts connected axis style")
                 child = Parts(part, depth+1)
             else:
                 fields(part, BOX)
@@ -1336,8 +1420,14 @@ class Parts:
     def draw(self,c,x,y):
         if self.depth:
             fill,stroke,ink,_ = COLORS[self.color]
-            element(c.layer,"rect",x=x-self.w/2,y=y,width=self.w,height=self.h,
-                    rx=20 if self.depth==1 else 12,fill=fill,stroke=stroke,stroke_width=.5)
+            if self.style in ("dashed","none"):
+                fill,ink="none",INK
+            if self.style!="none":
+                element(c.layer,"rect",x=x-self.w/2,y=y,width=self.w,height=self.h,
+                        rx=20 if self.depth==1 else 12,fill=fill,
+                        stroke="none" if self.style=="shaded" else stroke,stroke_width=.5,
+                        stroke_dasharray="4 4" if self.style=="dashed" else "none")
+            c.content_bottom=max(c.content_bottom,y+self.h)
             for i,label in enumerate(self.heading):
                 c.text(x-self.w/2+20,y+28+20*i,label,14,ink,True,"start")
         cursor = x-self.inner_w/2 if self.row else y+self.header
@@ -1370,6 +1460,7 @@ def leader(c, x, y, end, label_y):
     if y != label_y:
         points.extend([(end-26,y),(end-12,label_y)])
     points.append((end,label_y))
+    c.strokes.extend(zip(points,points[1:]))
     element(c.layer,"circle",cx=x,cy=y,r=2,fill="#878787")
     element(c.layer,"path",d="M"+" L".join(f"{u:g} {v:g}" for u,v in points),
             fill="none",stroke="#878787",stroke_width=.5,stroke_dasharray="4 3")
@@ -1468,11 +1559,11 @@ def canvas_size(root):
 def balanced_flow(p):
     """Compare measured layouts for serial chains, without breaking splits or loops."""
     mode=p.pop('layout','auto')
-    check(mode in ('auto','vertical','wrap'), "layout 可用 auto、vertical、wrap")
+    check(mode in ('auto','vertical','wrap','snake','row-major'), '未知的 layout')
     steps=p.get('steps',[])
     serial=steps and all(isinstance(s,dict) and set(s)<=set((BOX+' id').split()) for s in steps)
-    if mode=='wrap':
-        check(serial,"仅纯串行流程可使用 wrap。分支和循环请用 auto 或 rows")
+    if mode in ('wrap','snake','row-major'):
+        check(serial,'仅纯串行流程可指定折行方向。分支和循环请用 auto 或 rows')
     if not serial or mode=='vertical' or len(steps)==1:
         return flow(p)
     fields(p,COMMON+'steps')
@@ -1515,17 +1606,25 @@ def balanced_flow(p):
         # Short chains that run beyond one row benefit from folding.
         penalty = 300 if n in (5,6,7) and content_w<=240 else 0
         options.append((score(content_w,h,0,0)+penalty,svg))
+    changes={j for j in range(1,n) if steps[j-1].get('color') != steps[j].get('color')}
     for cols in range(2,min(n,5)+1):
         if cols>3 and n<12: continue
+        # Give each phase its own left-to-right row when all boundaries align.
+        phased = bool(changes) and changes == set(range(cols,n,cols))
+        row_major = mode=='row-major' or (mode=='auto' and phased)
         rows=[]
         for i in range(0,n,cols):
             row=[dict(steps[j],id=keys[j]) for j in range(i,min(i+cols,n))]
             row+=[None]*(cols-len(row))
-            rows.append(row[::-1] if len(rows)%2 else row)
+            rows.append(row[::-1] if not row_major and len(rows)%2 else row)
         alt={k:v for k,v in p.items() if k!='steps'}
-        alt.update(rows=rows,links=[list(pair) for pair in zip(keys,keys[1:])])
+        links=[]
+        for j,(a,b) in enumerate(zip(keys,keys[1:]),1):
+            # Take the clear channel between rows, never cut across the cards.
+            links.append({'from':a,'to':b,'route':'vhv'} if row_major and j%cols==0 else [a,b])
+        alt.update(rows=rows,links=links)
         try:
-            svg=grid(alt)
+            svg=grid(alt,row_major=row_major)
         except BadgeWidthError:
             if options:
                 continue
@@ -1537,9 +1636,8 @@ def balanced_flow(p):
         penalty=80 if n%cols==1 else 0
         if n in (5,6) and len(rows)>2: penalty+=140
         # Favor a new row at a module transition over mixing unrelated stages.
-        for j in range(1,n):
-            if steps[j-1].get('color')!=steps[j].get('color'):
-                penalty+=44 if j%cols else -18
+        for j in changes:
+            penalty+=44 if j%cols else -18
         options.append((score(w,h,len(rows)-1,extra)+penalty,svg))
     return min(options,key=lambda pair:pair[0])[1]
 
@@ -1558,6 +1656,64 @@ def render(plan):
             return draw(plan.copy())
         except RetryBadges:
             continue
+
+
+def text_contrast(root):
+    """Sample text centers against the last painted surface in our SVG subset."""
+    paper=PAPER["dark" if root.get("data-theme")=="dark" else "white"]
+    surfaces=[]
+    readings=[]
+    for node in root.iter():
+        tag=node.tag.split("}")[-1]
+        fill=node.get("fill")
+        if not fill or fill=="none":
+            continue
+        if tag=="rect" and node.get("width")!="100%":
+            x,y,w,h=(float(node.get(k)) for k in ("x","y","width","height"))
+            surfaces.append((x,y,x+w,y+h,fill))
+        elif tag=="circle":
+            x,y,r=(float(node.get(k)) for k in ("cx","cy","r"))
+            surfaces.append((x-r,y-r,x+r,y+r,fill))
+        elif tag=="polygon":
+            xs,ys=zip(*(map(float,pt.split(",")) for pt in node.get("points").split()))
+            surfaces.append((min(xs),min(ys),max(xs),max(ys),fill))
+        elif tag=="text":
+            x=float(node.get("x"))
+            y=float(node.get("y"))-.34*float(node.get("font-size"))
+            bg=next((color for l,t,r,b,color in reversed(surfaces) if l<=x<=r and t<=y<=b),paper)
+            low,high=sorted((luminance(fill),luminance(bg)))
+            readings.append(((high+.05)/(low+.05),node.text))
+    return min(readings)
+
+
+def review(plan, width_mm=None, min_pt=None):
+    """Dry run using the same routing, bounds and label checks as normal exports."""
+    check(width_mm is None or math.isfinite(width_mm) and width_mm>0,"宽度必须为正数")
+    check(min_pt is None or width_mm and math.isfinite(min_pt) and min_pt>0,
+          "--min-pt 需要正数并配合 --width-mm 使用")
+    root=ET.fromstring(render(plan))
+    w,h=canvas_size(root)
+    smallest=min(int(t.get("font-size")) for t in root.findall(".//{*}text"))
+    report={"width":w,"height":h,"min_font_px":smallest,"contrast":{}}
+    errors=[]
+    warnings=[]
+    if smallest<11:
+        errors.append("Text below 11 logical pixels.")
+    if root.find("{*}desc") is None:
+        warnings.append("Add a desc explaining the outcome and key conditions.")
+    if width_mm is not None:
+        pt=smallest*width_mm*72/(25.4*w)
+        report["min_font_pt"]=round(pt,2)
+        if min_pt and pt<min_pt:
+            errors.append(f"At {width_mm:g} mm the smallest text is below {min_pt:g} pt.")
+    theme=root.get("data-theme")
+    for mode in (("light","dark") if theme=="auto" else (theme,)):
+        sample=ET.fromstring(render(dict(plan,theme=mode))) if theme=="auto" else root
+        ratio,label=text_contrast(sample)
+        report["contrast"][mode]=round(ratio,3)
+        if ratio<4.5:
+            errors.append(f"{mode} contrast below 4.5 for {label!r}.")
+    return dict(report,ok=not errors,errors=errors,warnings=warnings)
 
 
 def diagram_name(plan):
@@ -1693,12 +1849,23 @@ def main():
     target.add_argument("--out-dir", type=Path, help="按计划中的 filename 自动命名")
     parser.add_argument("--formats", help="逗号分隔的 svg,png,source。source 包括 JSON 和 Python")
     parser.add_argument("--scale", type=int, default=2, help="PNG 像素倍率，默认为 2")
+    target.add_argument("--check",action="store_true",help="检查布局、字号和对比度，输出 JSON，不写文件")
+    parser.add_argument("--width-mm",type=float,help="检查最终排版宽度（毫米）")
+    parser.add_argument("--min-pt",type=float,help="检查目标最小字号（磅）")
     args = parser.parse_args()
     try:
         path = args.plan or Path(__file__).with_suffix('.json')
         plan = json.loads(path.read_text(encoding="utf-8-sig"))
         check(isinstance(plan, dict), "计划应为 JSON 对象")
         check(args.scale>0, "PNG 像素倍率必须为正数")
+        if args.check:
+            check(not args.formats,"--check 不导出文件，请省略 --formats")
+            report=review(plan,args.width_mm,args.min_pt)
+            print(json.dumps(report,ensure_ascii=False))
+            if not report["ok"]:
+                sys.exit(1)
+            return
+        check(args.width_mm is None and args.min_pt is None,"印刷尺寸检查请加 --check")
         if args.output is None:
             formats = set((args.formats or 'svg,png,source').split(','))
             check(formats <= {'svg','png','source'}, "可选格式为 svg,png,source")
@@ -1716,9 +1883,15 @@ def main():
             out.write_bytes(data)
             print(out)
     except KeyError as exc:
-        sys.exit(f"缺少字段 {exc}")
+        error=f"缺少字段或引用 {exc}"
     except (ValueError, TypeError, OSError, ET.ParseError) as exc:
-        sys.exit(f"无法生成图形：{exc}")
+        error=f"无法生成图形：{exc}"
+    else:
+        return
+    if args.check:
+        print(json.dumps({"ok":False,"errors":[error],"warnings":[]},ensure_ascii=False))
+        sys.exit(1)
+    sys.exit(error)
 
 
 if __name__=='__main__':

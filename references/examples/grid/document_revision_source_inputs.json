@@ -2,6 +2,8 @@
   "type": "flow",
   "filename": "document_revision_source_inputs.svg",
   "title": "三类独立资料进入编辑工作区",
+  "desc": "编辑汇集原稿、批注和参考资料，按来源及段落编号归档后复核。缺少出处的材料标为待核实。",
+  "line_legend": [{"label": "待核实标记", "color": "coral", "dashed": true, "arrow": false}],
   "rows": [
     [
       {

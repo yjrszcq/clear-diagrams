@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "manuscript_quality_review_pipeline.svg",
   "title": "三路检查与出版前复核",
+  "desc": "正文、配图和版面分别检查并签字。汇总结果后复核出版版本，作者确认校样后发布。",
   "steps": [
     {
       "title": "收集定稿文件"

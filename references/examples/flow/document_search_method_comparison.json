@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "document_search_method_comparison.svg",
   "title": "同一批资料的两种检索方法",
+  "desc": "对同一批资料和问题分别做关键词检索和语义检索，比较两种方法的前十条结果各命中了多少相关文档。",
   "steps": [
     {
       "title": "使用同一批资料与问题",

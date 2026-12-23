@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "document_review_parallel_checks.svg",
   "title": "两种复核方法",
+  "desc": "自动检查样式和页码，人工核对数据和引用。两路检查完成后合并复核意见。",
   "rows": [
     [
       {

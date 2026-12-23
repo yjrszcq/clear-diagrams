@@ -2,6 +2,8 @@
   "type": "flow",
   "filename": "agent_request_review_modules.svg",
   "title": "多模块请求审核与旁路诊断",
+  "desc": "OPA 根据任务画像、请求历史、匹配证据和当前策略裁决，执行后返回结果。影子建议只供离线诊断，不参与裁决。",
+  "line_legend": [{"label": "旁路诊断", "color": "gray", "dashed": true}],
   "modules": {
     "llm": {
       "color": "purple",

@@ -2,6 +2,7 @@
   "type": "flow",
   "filename": "manuscript_revision_comparison.svg",
   "title": "比较两个版本并独立校验",
+  "desc": "分别提取初稿和修订稿的段落，比较修改范围。另将修订记录应用于初稿，核验能否重现修订稿。",
   "rows": [
     [
       {
