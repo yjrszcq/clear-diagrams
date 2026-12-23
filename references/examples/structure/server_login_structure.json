@@ -1,0 +1,14 @@
+{
+  "type": "structure",
+  "filename": "server_login_structure.svg",
+  "title": "登录时服务器内有哪些模块",
+  "desc": "用户向服务器发起请求。服务器包含登录检查模块和数据库。",
+  "connected": true,
+  "parts": [
+    {"title": "用户"},
+    {"title": "服务器", "connected": true, "parts": [
+      {"title": "登录检查", "detail": "看密码对不对", "color": "purple"},
+      {"title": "数据库", "detail": "保存用户信息", "color": "teal"}
+    ]}
+  ]
+}

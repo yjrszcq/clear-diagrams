@@ -1,0 +1,16 @@
+{
+  "type": "flow",
+  "filename": "diagram_design_steps.svg",
+  "title": "画一张图的四个步骤",
+  "desc": "先确定内容和类型，再安排位置并检查重叠。",
+  "modules": {
+    "plan": {"label": "思考", "color": "purple"},
+    "draw": {"label": "画图", "color": "teal"}
+  },
+  "steps": [
+    {"title": "想内容", "detail": "有哪些步骤", "module": "plan"},
+    {"title": "选类型", "detail": "流程还是结构", "module": "plan"},
+    {"title": "算位置", "detail": "大小和间距", "module": "draw"},
+    {"title": "检查", "detail": "有重叠就改", "module": "draw"}
+  ]
+}

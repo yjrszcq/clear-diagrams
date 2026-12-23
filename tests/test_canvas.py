@@ -1,4 +1,4 @@
-"""Viewport and raster geometry for both diagram families."""
+"""Viewport and raster geometry for all diagram families."""
 import json
 from pathlib import Path
 import struct
@@ -20,7 +20,7 @@ def drawing(filename):
 class CanvasTest(unittest.TestCase):
     def test_responsive_viewport(self):
         plans = sorted(EXAMPLES.rglob("*.json"))
-        self.assertEqual({p.parent.name for p in plans}, {"flow", "grid", "sequence"})
+        self.assertEqual({p.parent.name for p in plans}, {"flow", "grid", "sequence", "structure", "schematic"})
         previews = {p.name for p in IMAGES.glob("*.svg")}
         self.assertTrue(previews)
         for path in plans:
@@ -51,15 +51,16 @@ class CanvasTest(unittest.TestCase):
 
     def test_fixed_raster_copy(self):
         svg = drawing("sequence/report_export_polling_sequence.json")
+        w, h = render.canvas_size(ET.fromstring(svg))
         for scale in (1, 2, 3):
             # Capture the converter input without depending on an installed PNG backend.
-            header = b"\x89PNG\r\n\x1a\n" + bytes(8) + struct.pack(">II", 680*scale, 614*scale) + bytes(9)
+            header = b"\x89PNG\r\n\x1a\n" + bytes(8) + struct.pack(">II", w*scale, h*scale) + bytes(9)
             with patch("shutil.which", return_value="/mock"), patch("subprocess.run") as run:
                 run.return_value.returncode = 0
                 run.return_value.stdout = header
                 self.assertEqual(render.png_bytes(svg, scale), header)
                 raster = ET.fromstring(run.call_args.kwargs["input"])
-                self.assertEqual((raster.get("width"), raster.get("height")), ("680", "614"))
+                self.assertEqual((raster.get("width"), raster.get("height")), (str(w), str(h)))
                 self.assertEqual(raster.get("viewBox"), ET.fromstring(svg).get("viewBox"))
                 self.assertEqual(ET.fromstring(svg).get("width"), "100%")
 

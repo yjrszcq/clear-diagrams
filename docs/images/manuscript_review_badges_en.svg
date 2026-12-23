@@ -1,41 +1,51 @@
-<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="Which checks apply at each review stage?" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" viewBox="0 0 680 390" preserveAspectRatio="xMidYMid meet">
+<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="Which checks apply at each review stage?" xmlns="http://www.w3.org/2000/svg" role="img" data-theme="auto" data-background="auto" width="100%" viewBox="0 0 680 448" preserveAspectRatio="xMidYMid meet">
   <title>Which checks apply at each review stage?</title>
   <desc>Check facts in the draft, both facts and layout in the typeset proof, then layout in the print proof.</desc>
-  <rect width="100%" height="100%" fill="white" />
   <g />
   <g>
-    <rect x="170.0" y="24.0" width="340" height="56" rx="8" fill="#efefef" stroke="#969696" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340" y="47.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">Review the draft</text>
-    <text x="340" y="66.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">Verify quotes and figures</text>
-    <path d="M340 80 L340 107" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M344 101 L340 107 L336 101" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="170.0" y="110.0" width="340" height="56" rx="8" fill="#efefef" stroke="#969696" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340" y="133.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">Review the typeset proof</text>
-    <text x="340" y="152.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">Check edits and figure placement</text>
-    <path d="M340 166 L340 193" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M344 187 L340 193 L336 187" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="170.0" y="196.0" width="340" height="56" rx="8" fill="#efefef" stroke="#969696" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340" y="219.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">Sign off the print proof</text>
-    <text x="340" y="238.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">Check page numbers and breaks</text>
-    <rect x="37.0" y="278.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="183.5" y="301.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">1  Fact check</text>
-    <text x="183.5" y="320.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">Do quotes and data match the source?</text>
-    <rect x="350.0" y="278.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="496.5" y="301.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">2  Layout check</text>
-    <text x="496.5" y="320.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">Are pages and figures in order?</text>
-    <rect x="145.0" y="355" width="14" height="14" rx="3" fill="#efefef" stroke="#969696" stroke-width="0.6" stroke-dasharray="none" />
-    <text x="167.0" y="366.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">Review stage</text>
-    <rect x="291.0" y="355" width="14" height="14" rx="3" fill="#eeedfe" stroke="#534ab7" stroke-width="0.6" stroke-dasharray="none" />
-    <text x="313.0" y="366.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">Check</text>
-    <circle cx="393.0" cy="362" r="7" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="408.0" y="366.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">Applicable check ID</text>
-    <circle cx="492.0" cy="24.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="492.0" y="28.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
-    <circle cx="468.0" cy="110.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="468.0" y="114.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
-    <circle cx="492.0" cy="110.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="492.0" y="114.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
-    <circle cx="492.0" cy="196.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="492.0" y="200.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
+    <rect x="216.0" y="40.0" width="248" height="57" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340" y="63.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">Review the draft</text>
+    <text x="340" y="83.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">Verify quotes and figures</text>
+    <path d="M340 101 L340 133" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M344 127 L340 133 L336 127" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="216.0" y="137.0" width="248" height="57" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340" y="160.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">Review the typeset proof</text>
+    <text x="340" y="180.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">Check edits and figure placement</text>
+    <path d="M340 198 L340 230" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M344 224 L340 230 L336 224" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="216.0" y="234.0" width="248" height="57" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340" y="257.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">Sign off the print proof</text>
+    <text x="340" y="277.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">Check page numbers and breaks</text>
+    <rect x="37.0" y="317.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="183.5" y="339.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">1  Fact check</text>
+    <text x="183.5" y="359.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">Do quotes and data match the source?</text>
+    <rect x="350.0" y="317.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="496.5" y="339.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">2  Layout check</text>
+    <text x="496.5" y="359.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">Are pages and figures in order?</text>
+    <rect x="145.0" y="395" width="12" height="12" rx="2" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="167.0" y="405.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">Review stage</text>
+    <rect x="291.0" y="395" width="12" height="12" rx="2" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="313.0" y="405.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">Check</text>
+    <circle cx="393.0" cy="401" r="7" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="408.0" y="405.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">Applicable check ID</text>
+    <circle cx="446.0" cy="40.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="446.0" y="44.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
+    <circle cx="422.0" cy="137.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="422.0" y="141.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
+    <circle cx="446.0" cy="137.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="446.0" y="141.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
+    <circle cx="446.0" cy="234.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="446.0" y="238.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
   </g>
+  <style>svg:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+svg[data-theme="auto"] [fill="#3c3489"]:not([data-fixed]) { fill: #cecbf6; }
+svg[data-theme="auto"] [fill="#444444"]:not([data-fixed]) { fill: #d1d1d1; }
+svg[data-theme="auto"] [fill="#534ab7"]:not([data-fixed]) { fill: #afa9ec; }
+svg[data-theme="auto"] [fill="#5e5e5e"]:not([data-fixed]) { fill: #b3b3b3; }
+svg[data-theme="auto"] [fill="#eeedfe"]:not([data-fixed]) { fill: #3c3489; }
+svg[data-theme="auto"] [fill="#efefef"]:not([data-fixed]) { fill: #444444; }
+svg[data-theme="auto"] [stroke="#534ab7"]:not([data-fixed]) { stroke: #afa9ec; }
+svg[data-theme="auto"] [stroke="#5e5e5e"]:not([data-fixed]) { stroke: #b3b3b3; }
+}</style>
 </svg>

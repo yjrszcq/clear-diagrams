@@ -1,46 +1,64 @@
-<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="报表导出何时可下载" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" viewBox="0 0 680 560" preserveAspectRatio="xMidYMid meet">
+<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="报表导出何时可下载" xmlns="http://www.w3.org/2000/svg" role="img" data-theme="auto" data-background="auto" width="100%" viewBox="0 0 680 614" preserveAspectRatio="xMidYMid meet">
   <title>报表导出何时可下载</title>
   <desc>无权限时不创建任务。有权限时返回任务编号，后台生成文件。生成成功后才可下载，失败时显示原因。</desc>
-  <rect width="100%" height="100%" fill="white" />
   <g />
   <g>
-    <rect x="75.0" y="24.0" width="300" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="225.0" y="50.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">提交报表导出请求</text>
-    <path d="M225 68 L225 95" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M229 89 L225 95 L221 89" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <polygon points="225.0,98.0 355.0,138.0 225.0,178.0 95.0,138.0" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="225.0" y="142.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">有导出权限？</text>
-    <rect x="425.0" y="110.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="515.0" y="133.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">提示无权限</text>
-    <text x="515.0" y="152.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">不创建任务</text>
-    <path d="M355 138 L422 138" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M416 134 L422 138 L416 142" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="390.0" y="131.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">否</text>
-    <path d="M225 178 L225 205" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M229 199 L225 205 L221 199" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="235.0" y="197.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">是</text>
-    <rect x="75.0" y="208.0" width="300" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="225.0" y="231.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">创建任务并返回编号</text>
-    <text x="225.0" y="250.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">请求已受理，文件尚未就绪</text>
-    <path d="M225 264 L225 291" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M229 285 L225 291 L221 285" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="75.0" y="294.0" width="300" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="225.0" y="320.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">后台生成报表文件</text>
-    <path d="M225 338 L225 365" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M229 359 L225 365 L221 359" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <polygon points="225.0,368.0 355.0,408.0 225.0,448.0 95.0,408.0" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="225.0" y="412.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">文件生成成功？</text>
-    <rect x="425.0" y="380.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="515.0" y="403.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">显示失败原因</text>
-    <text x="515.0" y="422.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">没有下载链接</text>
-    <path d="M355 408 L422 408" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M416 404 L422 408 L416 412" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="390.0" y="401.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">否</text>
-    <path d="M225 448 L225 475" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M229 469 L225 475 L221 469" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <text x="235.0" y="467.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">是</text>
-    <rect x="75.0" y="478.0" width="300" height="56" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="225.0" y="501.76" fill="#085041" font-size="14" font-weight="500" text-anchor="middle">显示下载链接</text>
-    <text x="225.0" y="520.08" fill="#0f6e56" font-size="12" font-weight="400" text-anchor="middle">用户可以下载报表</text>
+    <rect x="75.0" y="40.0" width="300" height="44" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="66.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">提交报表导出请求</text>
+    <path d="M225 88 L225 110" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 104 L225 110 L221 104" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="225.0,114.0 315.0,160.0 225.0,206.0 135.0,160.0" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="164.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">有导出权限？</text>
+    <rect x="425.0" y="132.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="515.0" y="154.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">提示无权限</text>
+    <text x="515.0" y="174.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">不创建任务</text>
+    <path d="M319 160 L421 160" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M415 156 L421 160 L415 164" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="370.0" y="153.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">否</text>
+    <path d="M225 210 L225 232" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 226 L225 232 L221 226" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="235.0" y="225.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">是</text>
+    <rect x="75.0" y="236.0" width="300" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="258.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">创建任务并返回编号</text>
+    <text x="225.0" y="278.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">请求已受理，文件尚未就绪</text>
+    <path d="M225 296 L225 318" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 312 L225 318 L221 312" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="75.0" y="322.0" width="300" height="44" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="348.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">后台生成报表文件</text>
+    <path d="M225 370 L225 392" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 386 L225 392 L221 386" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="225.0,396.0 315.0,442.0 225.0,488.0 135.0,442.0" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="446.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">文件生成成功？</text>
+    <rect x="425.0" y="414.0" width="180" height="56" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="515.0" y="436.76" fill="#712b13" font-size="14" font-weight="500" text-anchor="middle">显示失败原因</text>
+    <text x="515.0" y="456.08" fill="#993c1d" font-size="12" font-weight="400" text-anchor="middle">没有下载链接</text>
+    <path d="M319 442 L421 442" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M415 438 L421 442 L415 446" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="370.0" y="435.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">否</text>
+    <path d="M225 492 L225 514" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M229 508 L225 514 L221 508" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="235.0" y="507.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">是</text>
+    <rect x="75.0" y="518.0" width="300" height="56" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="225.0" y="540.76" fill="#085041" font-size="14" font-weight="500" text-anchor="middle">显示下载链接</text>
+    <text x="225.0" y="560.08" fill="#0f6e56" font-size="12" font-weight="400" text-anchor="middle">用户可以下载报表</text>
   </g>
+  <style>svg:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+svg[data-theme="auto"] [fill="#085041"]:not([data-fixed]) { fill: #9fe1cb; }
+svg[data-theme="auto"] [fill="#0f6e56"]:not([data-fixed]) { fill: #5dcaa5; }
+svg[data-theme="auto"] [fill="#3c3489"]:not([data-fixed]) { fill: #cecbf6; }
+svg[data-theme="auto"] [fill="#444444"]:not([data-fixed]) { fill: #d1d1d1; }
+svg[data-theme="auto"] [fill="#534ab7"]:not([data-fixed]) { fill: #afa9ec; }
+svg[data-theme="auto"] [fill="#5e5e5e"]:not([data-fixed]) { fill: #b3b3b3; }
+svg[data-theme="auto"] [fill="#712b13"]:not([data-fixed]) { fill: #f5c4b3; }
+svg[data-theme="auto"] [fill="#993c1d"]:not([data-fixed]) { fill: #f0997b; }
+svg[data-theme="auto"] [fill="#e1f5ee"]:not([data-fixed]) { fill: #085041; }
+svg[data-theme="auto"] [fill="#eeedfe"]:not([data-fixed]) { fill: #3c3489; }
+svg[data-theme="auto"] [fill="#efefef"]:not([data-fixed]) { fill: #444444; }
+svg[data-theme="auto"] [fill="#faece7"]:not([data-fixed]) { fill: #712b13; }
+svg[data-theme="auto"] [stroke="#0f6e56"]:not([data-fixed]) { stroke: #5dcaa5; }
+svg[data-theme="auto"] [stroke="#534ab7"]:not([data-fixed]) { stroke: #afa9ec; }
+svg[data-theme="auto"] [stroke="#5e5e5e"]:not([data-fixed]) { stroke: #b3b3b3; }
+svg[data-theme="auto"] [stroke="#993c1d"]:not([data-fixed]) { stroke: #f0997b; }
+}</style>
 </svg>

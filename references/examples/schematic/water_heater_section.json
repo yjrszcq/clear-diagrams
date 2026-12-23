@@ -1,0 +1,16 @@
+{
+  "type": "schematic",
+  "filename": "water_heater_section.svg",
+  "title": "热水器中的水如何流动",
+  "desc": "冷水从底部进入，加热后上升，热水从顶部流出。",
+  "layers": [
+    {"label": "热的水在上面", "color": "coral"},
+    {"color": "blue"}
+  ],
+  "ports": [
+    {"direction": "in", "layer": 2, "label": "冷水从底部进来"},
+    {"direction": "out", "layer": 1, "label": "热水出口"}
+  ],
+  "movement": {"direction": "up", "label": "加热以后，水往上走"},
+  "base": {"heat": true, "label": "在下面加热"}
+}

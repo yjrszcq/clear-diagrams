@@ -1,6 +1,14 @@
 # Modules, legends and annotations
 
-Both diagram types support the following top-level options. Choose meaningful categories from `white`, `gray`, `teal`, `purple`, `coral` and `red`.
+## Palette and output
+
+Use `gray` for ordinary steps or `white` for a quiet alternative. Use `purple`, `teal`, `coral` and `pink` to distinguish roles. Reserve `blue` for information, `green` for success, `amber` for warnings and `red` for errors. Prefer two or three colors. Keep labels self-explanatory and include a legend when colors encode categories.
+
+- Top-level `theme` accepts `auto` (default), `light` or `dark`. Auto SVG uses the viewer’s color preference with a light fallback. PNG resolves auto to light.
+- Top-level `background` defaults to `auto`, giving transparent SVG and opaque PNG (white or dark according to the theme). Use `transparent` for both formats, or `white` or `dark` to fix the paper and matching theme. For a light document embedded in a dark application, use `"background":"white"`.
+- The baseline canvas is 680 units wide with 40 units of breathing room. The renderer can widen dense diagrams. Leave the outer SVG responsive and centered. Keep explanations outside the diagram. Supply accessible metadata in `title` and `desc`.
+
+## Modules and notes
 
 - Define roles with `"modules":{"io":{"color":"gray","label":"Input and execution"},"review":{"color":"purple","label":"Review model"}}`. On a node, actor, local action or example card, use `"module":"review"` and omit `color`. The renderer centers the legend in definition order. Reuse the same mapping across related diagrams and omit unused roles.
 - Hide it with `"legend":false` or customize it with `"legend":[{"color":"teal","label":"Local work"},{"color":"purple","line":true,"dashed":true,"label":"Counter feedback"}]`. Long legends wrap. Set a node's `dashed` to true to outline an advisory path.

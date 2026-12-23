@@ -1,57 +1,69 @@
-<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="How the page gets the download link" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" viewBox="0 0 680 614" preserveAspectRatio="xMidYMid meet">
+<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="How the page gets the download link" xmlns="http://www.w3.org/2000/svg" role="img" data-theme="auto" data-background="auto" width="100%" viewBox="0 0 680 733" preserveAspectRatio="xMidYMid meet">
   <title>How the page gets the download link</title>
   <desc>The first poll returns a pending status. The second returns a download link.</desc>
-  <rect width="100%" height="100%" fill="white" />
   <g>
-    <path d="M121.333 66 L121.333 558" stroke="#999999" fill="none" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
-    <path d="M340 66 L340 558" stroke="#999999" fill="none" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
-    <path d="M558.667 66 L558.667 558" stroke="#999999" fill="none" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
+    <path d="M120 104 L120 612" stroke="#878787" fill="none" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" />
+    <path d="M120 644 L120 660" stroke="#878787" fill="none" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" />
+    <path d="M340 104 L340 180" stroke="#878787" fill="none" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" />
+    <path d="M340 212 L340 660" stroke="#878787" fill="none" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" />
+    <path d="M560 104 L560 420" stroke="#878787" fill="none" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" />
+    <path d="M560 452 L560 660" stroke="#878787" fill="none" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" />
   </g>
   <g>
-    <rect x="41.33333333333333" y="22.0" width="160" height="44" rx="8" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="121.33333333333333" y="48.76" fill="#1a1a1a" font-size="14" font-weight="500" text-anchor="middle">Reports page</text>
-    <rect x="260.0" y="22.0" width="160" height="44" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340.0" y="48.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">Export service</text>
-    <rect x="478.66666666666663" y="22.0" width="160" height="44" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="558.6666666666666" y="48.76" fill="#085041" font-size="14" font-weight="500" text-anchor="middle">Worker</text>
-    <rect x="170.16666666666666" y="78.0" width="121" height="16" fill="white" />
-    <text x="230.66666666666666" y="90.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">① Request export</text>
-    <path d="M121.333 99 L337 99" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M331 95 L337 99 L331 103" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="233.5" y="122.0" width="213" height="32" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340.0" y="142.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">Access granted. Create job.</text>
-    <rect x="177.66666666666666" y="168.0" width="106" height="16" fill="white" />
-    <text x="230.66666666666666" y="180.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">② Return job ID</text>
-    <path d="M340 189 L124.333 189" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
-    <path d="M130.333 193 L124.333 189 L130.333 185" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="399.3333333333333" y="210.0" width="100" height="16" fill="white" />
-    <text x="449.3333333333333" y="222.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">③ Dispatch job</text>
-    <path d="M340 231 L555.667 231" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M549.667 227 L555.667 231 L549.667 235" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="178.16666666666666" y="252.0" width="105" height="16" fill="white" />
-    <text x="230.66666666666666" y="264.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">④ Poll by job ID</text>
-    <path d="M121.333 273 L337 273" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M331 269 L337 273 L331 277" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="168.66666666666666" y="294.0" width="124" height="16" fill="white" />
-    <text x="230.66666666666666" y="306.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑤ Still processing</text>
-    <path d="M340 315 L124.333 315" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
-    <path d="M130.333 319 L124.333 315 L130.333 311" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="478.66666666666663" y="338.0" width="160" height="32" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="558.6666666666666" y="358.08" fill="#0f6e56" font-size="12" font-weight="400" text-anchor="middle">Finish file</text>
-    <rect x="361.3333333333333" y="384.0" width="176" height="16" fill="white" />
-    <text x="449.3333333333333" y="396.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑥ Report success and link</text>
-    <path d="M558.667 405 L343 405" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M349 409 L343 405 L349 401" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="189.66666666666666" y="426.0" width="82" height="16" fill="white" />
-    <text x="230.66666666666666" y="438.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑦ Poll again</text>
-    <path d="M121.333 447 L337 447" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M331 443 L337 447 L331 451" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="151.66666666666666" y="468.0" width="158" height="16" fill="white" />
-    <text x="230.66666666666666" y="480.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">⑧ Return download link</text>
-    <path d="M340 489 L124.333 489" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4" />
-    <path d="M130.333 493 L124.333 489 L130.333 485" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="41.33333333333333" y="512.0" width="160" height="32" rx="6" fill="#ffffff" stroke="#c7c7c7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="121.33333333333333" y="532.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">Show download link</text>
-    <text x="340.0" y="589.08" fill="#515151" font-size="12" font-weight="400" text-anchor="middle">This example needs two polls. The actual count depends on when the file is ready.</text>
+    <rect x="60.0" y="40.0" width="120" height="64" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="120.0" y="66.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">Reports</text>
+    <text x="120.0" y="86.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">page</text>
+    <rect x="280.0" y="40.0" width="120" height="64" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340.0" y="66.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">Export</text>
+    <text x="340.0" y="86.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">service</text>
+    <rect x="500.0" y="40.0" width="120" height="64" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="560.0" y="76.76" fill="#085041" font-size="14" font-weight="500" text-anchor="middle">Worker</text>
+    <text x="230.0" y="142.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">① Request export</text>
+    <path d="M124 152 L336 152" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M330 148 L336 152 L330 156" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="233.5" y="180.0" width="213" height="32" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340.0" y="200.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">Access granted. Create job.</text>
+    <text x="230.0" y="238.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">② Return job ID</text>
+    <path d="M336 248 L124 248" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" />
+    <path d="M130 252 L124 248 L130 244" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="450.0" y="286.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">③ Dispatch job</text>
+    <path d="M344 296 L556 296" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M550 292 L556 296 L550 300" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="230.0" y="334.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">④ Poll by job ID</text>
+    <path d="M124 344 L336 344" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M330 340 L336 344 L330 348" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="230.0" y="382.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">⑤ Still processing</text>
+    <path d="M336 392 L124 392" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" />
+    <path d="M130 396 L124 392 L130 388" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="500.0" y="420.0" width="120" height="32" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="560.0" y="440.08" fill="#0f6e56" font-size="12" font-weight="400" text-anchor="middle">Finish file</text>
+    <text x="450.0" y="478.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">⑥ Report success and link</text>
+    <path d="M556 488 L344 488" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M350 492 L344 488 L350 484" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="230.0" y="526.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">⑦ Poll again</text>
+    <path d="M124 536 L336 536" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M330 532 L336 536 L330 540" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <text x="230.0" y="574.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">⑧ Return download link</text>
+    <path d="M336 584 L124 584" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" />
+    <path d="M130 588 L124 584 L130 580" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="42.5" y="612.0" width="155" height="32" rx="6" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="120.0" y="632.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">Show download link</text>
+    <text x="340.0" y="691.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">This example needs two polls. The actual count depends on when the file is ready.</text>
   </g>
+  <style>svg:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+svg[data-theme="auto"] [fill="#085041"]:not([data-fixed]) { fill: #9fe1cb; }
+svg[data-theme="auto"] [fill="#0f6e56"]:not([data-fixed]) { fill: #5dcaa5; }
+svg[data-theme="auto"] [fill="#3c3489"]:not([data-fixed]) { fill: #cecbf6; }
+svg[data-theme="auto"] [fill="#444444"]:not([data-fixed]) { fill: #d1d1d1; }
+svg[data-theme="auto"] [fill="#534ab7"]:not([data-fixed]) { fill: #afa9ec; }
+svg[data-theme="auto"] [fill="#5e5e5e"]:not([data-fixed]) { fill: #b3b3b3; }
+svg[data-theme="auto"] [fill="#e1f5ee"]:not([data-fixed]) { fill: #085041; }
+svg[data-theme="auto"] [fill="#eeedfe"]:not([data-fixed]) { fill: #3c3489; }
+svg[data-theme="auto"] [fill="#efefef"]:not([data-fixed]) { fill: #444444; }
+svg[data-theme="auto"] [stroke="#0f6e56"]:not([data-fixed]) { stroke: #5dcaa5; }
+svg[data-theme="auto"] [stroke="#534ab7"]:not([data-fixed]) { stroke: #afa9ec; }
+svg[data-theme="auto"] [stroke="#5e5e5e"]:not([data-fixed]) { stroke: #b3b3b3; }
+svg[data-theme="auto"] [stroke="#878787"]:not([data-fixed]) { stroke: #aaaaaa; }
+}</style>
 </svg>

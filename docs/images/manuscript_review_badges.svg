@@ -1,41 +1,51 @@
-<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="稿件各阶段需要哪些检查" xmlns="http://www.w3.org/2000/svg" role="img" width="100%" viewBox="0 0 680 390" preserveAspectRatio="xMidYMid meet">
+<svg font-family="Inter, &quot;Helvetica Neue&quot;, Arial, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif" aria-label="稿件各阶段需要哪些检查" xmlns="http://www.w3.org/2000/svg" role="img" data-theme="auto" data-background="auto" width="100%" viewBox="0 0 680 448" preserveAspectRatio="xMidYMid meet">
   <title>稿件各阶段需要哪些检查</title>
   <desc>角标 1 表示事实核查，角标 2 表示版式检查。初稿查事实，排版后查两项，付印前再查版式。</desc>
-  <rect width="100%" height="100%" fill="white" />
   <g />
   <g>
-    <rect x="170.0" y="24.0" width="340" height="56" rx="8" fill="#efefef" stroke="#969696" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340" y="47.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">审阅初稿</text>
-    <text x="340" y="66.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">逐项核对引文与数据</text>
-    <path d="M340 80 L340 107" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M344 101 L340 107 L336 101" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="170.0" y="110.0" width="340" height="56" rx="8" fill="#efefef" stroke="#969696" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340" y="133.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">复核排版稿</text>
-    <text x="340" y="152.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">核对修订内容和图表位置</text>
-    <path d="M340 166 L340 193" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <path d="M344 187 L340 193 L336 187" stroke="#878787" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-    <rect x="170.0" y="196.0" width="340" height="56" rx="8" fill="#efefef" stroke="#969696" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="340" y="219.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">确认付印稿</text>
-    <text x="340" y="238.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">检查最终页码与分页</text>
-    <rect x="37.0" y="278.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="183.5" y="301.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">1  事实核查</text>
-    <text x="183.5" y="320.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">数据与引用是否符合原文？</text>
-    <rect x="350.0" y="278.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
-    <text x="496.5" y="301.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">2  版式检查</text>
-    <text x="496.5" y="320.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">分页与图表是否正确？</text>
-    <rect x="160.5" y="355" width="14" height="14" rx="3" fill="#efefef" stroke="#969696" stroke-width="0.6" stroke-dasharray="none" />
-    <text x="182.5" y="366.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">审稿阶段</text>
-    <rect x="266.5" y="355" width="14" height="14" rx="3" fill="#eeedfe" stroke="#534ab7" stroke-width="0.6" stroke-dasharray="none" />
-    <text x="288.5" y="366.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">检查项目</text>
-    <circle cx="379.5" cy="362" r="7" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="394.5" y="366.08" fill="#515151" font-size="12" font-weight="400" text-anchor="start">本阶段适用的检查编号</text>
-    <circle cx="492.0" cy="24.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="492.0" y="28.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
-    <circle cx="468.0" cy="110.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="468.0" y="114.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
-    <circle cx="492.0" cy="110.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="492.0" y="114.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
-    <circle cx="492.0" cy="196.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
-    <text x="492.0" y="200.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
+    <rect x="259.0" y="40.0" width="162" height="57" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340" y="63.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">审阅初稿</text>
+    <text x="340" y="83.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">逐项核对引文与数据</text>
+    <path d="M340 101 L340 133" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M344 127 L340 133 L336 127" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="259.0" y="137.0" width="162" height="57" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340" y="160.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">复核排版稿</text>
+    <text x="340" y="180.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">核对修订内容和图表位置</text>
+    <path d="M340 198 L340 230" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M344 224 L340 230 L336 224" stroke="#5e5e5e" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+    <rect x="259.0" y="234.0" width="162" height="57" rx="8" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="340" y="257.76" fill="#444444" font-size="14" font-weight="500" text-anchor="middle">确认付印稿</text>
+    <text x="340" y="277.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="middle">检查最终页码与分页</text>
+    <rect x="37.0" y="317.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="183.5" y="339.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">1  事实核查</text>
+    <text x="183.5" y="359.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">数据与引用是否符合原文？</text>
+    <rect x="350.0" y="317.0" width="293.0" height="56" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="496.5" y="339.76" fill="#3c3489" font-size="14" font-weight="500" text-anchor="middle">2  版式检查</text>
+    <text x="496.5" y="359.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">分页与图表是否正确？</text>
+    <rect x="160.5" y="395" width="12" height="12" rx="2" fill="#efefef" stroke="#5e5e5e" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="182.5" y="405.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">审稿阶段</text>
+    <rect x="266.5" y="395" width="12" height="12" rx="2" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" stroke-dasharray="none" />
+    <text x="288.5" y="405.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">检查项目</text>
+    <circle cx="379.5" cy="401" r="7" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="394.5" y="405.08" fill="#5e5e5e" font-size="12" font-weight="400" text-anchor="start">本阶段适用的检查编号</text>
+    <circle cx="403.0" cy="40.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="403.0" y="44.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
+    <circle cx="379.0" cy="137.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="379.0" y="141.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">1</text>
+    <circle cx="403.0" cy="137.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="403.0" y="141.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
+    <circle cx="403.0" cy="234.0" r="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5" />
+    <text x="403.0" y="238.08" fill="#534ab7" font-size="12" font-weight="400" text-anchor="middle">2</text>
   </g>
+  <style>svg:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+svg[data-theme="auto"] [fill="#3c3489"]:not([data-fixed]) { fill: #cecbf6; }
+svg[data-theme="auto"] [fill="#444444"]:not([data-fixed]) { fill: #d1d1d1; }
+svg[data-theme="auto"] [fill="#534ab7"]:not([data-fixed]) { fill: #afa9ec; }
+svg[data-theme="auto"] [fill="#5e5e5e"]:not([data-fixed]) { fill: #b3b3b3; }
+svg[data-theme="auto"] [fill="#eeedfe"]:not([data-fixed]) { fill: #3c3489; }
+svg[data-theme="auto"] [fill="#efefef"]:not([data-fixed]) { fill: #444444; }
+svg[data-theme="auto"] [stroke="#534ab7"]:not([data-fixed]) { stroke: #afa9ec; }
+svg[data-theme="auto"] [stroke="#5e5e5e"]:not([data-fixed]) { stroke: #b3b3b3; }
+}</style>
 </svg>

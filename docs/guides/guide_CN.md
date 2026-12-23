@@ -122,6 +122,20 @@ python3 scripts/render.py references/examples/flow/kmeans.json --formats png --s
 
 只需矢量图和源码时，使用 `--formats svg,source`，即可在没有 PNG 转换工具的环境中生成 SVG、JSON 和 Python。默认格式为 `svg,png,source`。`--scale` 设置 PNG 像素倍率，取正整数，默认值为 2。省略 `--out-dir` 时输出到计划所在目录。若只想写入一个指定文件，在计划路径后直接传入以 `.svg` 或 `.png` 结尾的路径，与 `--out-dir` 互斥。
 
+在 JSON 中用 `theme` 选择主题，可设为 `auto`（默认）、`light` 或 `dark`。默认 SVG 背景透明，配色跟随查看器，PNG 使用白底浅色主题。设置 `"background":"dark"` 可让两种格式都使用深色背景，设置 `"background":"transparent"` 可让 PNG 也保留透明背景。详见[配色与主题](../../references/guides/presentation.md)。
+
+### 五个可编辑的例子
+
+| 读者的问题 | 绘图计划 | 布局方法 |
+| --- | --- | --- |
+| 下一步做什么？ | [四步流程](../../references/examples/flow/diagram_design_steps.json) | 两到四个短步骤优先横排，文字过长时改用纵排。 |
+| 什么情况需要重查？ | [数据判断](../../references/examples/flow/data_quality_check.json) | 简单重查写在侧框内，需要明确返回位置时画回路。 |
+| 哪些模块属于服务器？ | [嵌套结构](../../references/examples/structure/server_login_structure.json) | 用 `parts` 表示包含关系，只有明确存在交互时才在对应层设置 `connected`。 |
+| 水往哪里流？ | [分层示意图](../../references/examples/schematic/water_heater_section.json) | 描述分层、进出口和流向，脚本把标注排在同一侧。 |
+| 谁收到登录结果？ | [登录时序图](../../references/examples/sequence/user_login_sequence.json) | 每条消息都有文字，实线表示请求，虚线表示回复。 |
+
+时序图每个场景以三四个参与者、八条以内的消息为宜。保留关键交互，过长时可按完整轮次拆图。详见[时序图](../../references/guides/sequence.md)和[结构图与分层示意图](../../references/guides/illustrations.md)。
+
 在 `references/examples/` 下，`flow/` 存放主线与分支流程，`grid/` 存放网格与泳道图，`sequence/` 存放时序图。复制相近的 JSON，改写 `filename`、标题、节点和关系。脚本读取结构化计划，理解原文和选择内容的工作由 Agent 完成。
 
 ## 图序如何规划内容
@@ -156,7 +170,7 @@ python3 scripts/render.py references/examples/flow/kmeans.json --formats png --s
 | 跨角色、阶段和信任域 | 泳道、阶段分隔线、带标签的边界 | [离线与在线](../../references/examples/grid/document_search_offline_online_workflow.json) · [信任边界](../../references/examples/flow/prompt_sanitization_boundary_flow.json) |
 | 解释局部过程或数值 | 带标题的横向子流程、反馈线、独立算例 | [出版复核](../../references/examples/flow/manuscript_quality_review_pipeline.json) · [计数反馈](../../references/examples/flow/safe_cam_merge_feedback_flow.json) |
 
-时序图中，角色颜色表示谁负责，背景分组表示交互范围。短场景可用[连续白底](../../references/examples/sequence/manuscript_proof_approval_sequence.json)，局部循环用[虚线框](../../references/examples/sequence/sequence.json)，多轮交互用[浅灰分区](../../references/examples/sequence/editorial_parallel_review_sequence.json)。切换样式时要保留消息顺序和必要条件。
+时序图中，角色颜色表示谁负责，背景分组表示交互范围。短场景可用[不分组](../../references/examples/sequence/manuscript_proof_approval_sequence.json)，局部循环用[虚线框](../../references/examples/sequence/sequence.json)，多轮交互用[浅灰分区](../../references/examples/sequence/editorial_parallel_review_sequence.json)。切换样式时要保留消息顺序和必要条件。
 
 ### 右上角编号
 

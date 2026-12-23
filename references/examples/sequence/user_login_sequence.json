@@ -1,0 +1,18 @@
+{
+  "type": "sequence",
+  "filename": "user_login_sequence.svg",
+  "title": "用户登录的时序图",
+  "desc": "用户把密码发给服务器，服务器向数据库查询用户，然后告诉用户登录成功。",
+  "numbered": false,
+  "actors": [
+    {"id": "user", "title": "用户"},
+    {"id": "server", "title": "服务器", "color": "purple"},
+    {"id": "db", "title": "数据库", "color": "purple"}
+  ],
+  "events": [
+    {"from": "user", "to": "server", "text": "发送密码"},
+    {"from": "server", "to": "db", "text": "查找用户"},
+    {"from": "db", "to": "server", "text": "用户信息", "reply": true},
+    {"from": "server", "to": "user", "text": "登录成功", "reply": true}
+  ]
+}

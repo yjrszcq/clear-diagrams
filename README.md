@@ -2,7 +2,7 @@
 
 English | [简体中文](README_CN.md)
 
-Turn requirements, papers, code, or an existing diagram into a flowchart or sequence diagram. The agent plans the content. A Python renderer handles layout, labels, connectors, and export to SVG, PNG, editable JSON, and reusable Python code.
+Turn requirements, papers, code, or an existing diagram into a flowchart, sequence diagram, system structure or annotated cross section. The agent plans the content. A Python renderer handles layout, labels, connectors, and export to SVG, PNG, editable JSON, and reusable Python code.
 
 ## Install
 

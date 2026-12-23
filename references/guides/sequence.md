@@ -4,7 +4,11 @@ Copy [the revision example](../examples/sequence/sequence.json) for a loop, or u
 
 Set `type` to `sequence` and supply a [filename](../../SKILL.md#file-naming), `title`, `actors` and `events`. Rewrite the filename for this scenario, for example `manuscript_revision_sequence.svg`. The title and optional `desc` support assistive readers. Put visible assumptions in `note` below the diagram.
 
-List at least two actors in left-to-right order. Each requires a unique `id` and a `title`. Add `detail` for a responsibility and `color` for a role. Available colors are `white`, `gray`, `purple`, `teal`, `coral` and `red`. Local actions inherit actor colors by default.
+List at least two actors in left-to-right order. Each requires a unique `id` and a `title`. Add `detail` for a responsibility and `color` for a role. Use the [common palette](presentation.md). Local actions inherit actor colors by default.
+
+For a [short exchange](../examples/sequence/user_login_sequence.json), set `"numbered":false`. Prefer three or four actors and up to eight messages when the scenario permits. Preserve essential calls, returns and notifications. Split longer stories at a handoff or completed round if several views are appropriate. Keep actor order stable.
+
+Every message needs nonempty `text`. Use solid requests, dashed responses (`"reply":true`) and horizontal arrows in either direction. A time gap or an intermediate lifeline does not imply a new actor or step. The renderer puts a single-line label 14 units above its arrow and spaces consecutive arrows 48 units apart. It expands for wrapped labels, groups and local work. Lifelines break behind text.
 
 Order `events` by time. Use one form per event.
 
@@ -31,4 +35,4 @@ A group looks like `{"group":"Round 1 · Check source","events":[{"at":"service"
 - Use actor IDs for `from`, `to` and `at`. Top-level `numbered` defaults to true for messages only. Use false to disable numbering or `"all"` to include sequential local actions.
 - Use `{"parallel":[{"at":"a","title":"Check text"},{"at":"b","title":"Check images"}]}` for independent simultaneous local work. On a message, `"alongside":{"at":"c","title":"Wait for result"}` uses a spare column outside its span. Require evidence of concurrency.
 - Use `{"end":"service"}` to end a lifeline early. A finished actor must have no later interactions. Use `{"caption":"Both parties confirmed"}` for an annotation and `line` to style an individual arrow.
-- Keep messages horizontal and time moving downward. Put frequent correspondents next to each other. Write actions and objects on arrows and put long fields in local boxes or notes. Long sequences tighten vertical gaps automatically. If necessary, split at complete rounds and keep actor order consistent.
+- Keep messages horizontal and time moving downward. Put frequent correspondents next to each other. Write actions and objects on arrows and put long fields in local boxes or notes. If necessary, split at complete rounds and keep actor order consistent.

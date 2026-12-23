@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-把需求、论文、代码或已有图整理成流程图和时序图。Agent 规划内容，Python 脚本负责排版、标注、连线，导出 SVG、PNG、可编辑的 JSON 和可复用的 Python 源码。
+把需求、论文、代码或已有图整理成流程图、时序图、结构图或带标注的分层示意图。Agent 规划内容，Python 脚本负责排版、标注、连线，导出 SVG、PNG、可编辑的 JSON 和可复用的 Python 源码。
 
 ## 安装
 

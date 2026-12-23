@@ -1,0 +1,12 @@
+{
+  "type": "flow",
+  "filename": "data_quality_check.svg",
+  "title": "数据检查与修改",
+  "desc": "有问题就修改并重新检查，确认无误后再分析。",
+  "steps": [
+    {"title": "检查数据"},
+    {"title": "有问题吗？", "decision": true, "next": "没有",
+     "right": {"when": "有", "title": "修改数据", "detail": "↻ 改完再检查一次"}},
+    {"title": "分析数据"}
+  ]
+}

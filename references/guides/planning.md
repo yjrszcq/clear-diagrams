@@ -14,7 +14,18 @@ Write one thing the reader should be able to explain. For K-means, a newcomer sh
 | Compare methods | Common inputs, shared criteria, divergence and comparable results | Duplicated setup |
 | Trace an interaction | Message direction, order and observable responses in one scenario | Internal details irrelevant to the exchange |
 
-Honor the requested diagram type. Otherwise use a flowchart to explain why an outcome occurs and a sequence diagram to explain who receives what and when. For a single figure, answer the central question. Add another view only when the questions differ and the requested scope permits it.
+Honor the requested diagram type. Choose a view using the question that would expose a misunderstanding.
+
+| Reader question | View | Check before drawing |
+| --- | --- | --- |
+| Which step changes the outcome? | Flow | Trace each choice to an outcome. Use an explicit loop when its target matters. |
+| Which parties know the result and when? | Sequence | Write each sender, recipient and payload in order. Match replies to requests. |
+| Which parts are inside the system? | Structure | Assign each part a parent. Use arrows only for evidenced interactions across boundaries. |
+| Where does a material move or change? | Layered schematic | Preserve physical order, direction and labels. Use the same physical colors in both themes. |
+
+For the same login example, [containment](../examples/structure/server_login_structure.json) shows which components belong to the server. [Message order](../examples/sequence/user_login_sequence.json) shows when it can reply. A container alone cannot establish message order.
+
+For a single figure, answer the central question. Add another view only when the questions differ and the requested scope permits it.
 
 ## Recover the facts
 
@@ -71,6 +82,8 @@ Work backward from the result to its prerequisites, then retell the process from
 | Retry or loop | What changes before retry and when does it stop? | Return to the first repeated action. Leave setup, completed submissions and non-repeatable work outside. |
 | State feedback | Is the updated value read again upstream? | Return to its consumer and label the value. Distinguish information from control flow. |
 
+Choose how much of a retry to show. A local fix with one obvious next check can use a [repeat subtitle](../examples/flow/data_quality_check.json). When state changes or there are multiple possible return points, use a routed edge. Summarize an inner loop only if its exit condition remains visible. Walk a second iteration to verify the choice.
+
 Trace the normal path. For every condition, check both outcomes and whether they continue. A rejection, failure or early return must not rejoin success merely for symmetry. Use a [grid](grid.md) for branches or lanes that exceed the `steps` format.
 
 ### Sequence diagrams
@@ -88,6 +101,8 @@ Choose a scenario with clear endpoints. For each event record the sender, receiv
 The [export workflow](../examples/flow/report_export_workflow.json) answers when downloading is possible. It needs permission checks, generation results and two distinct failure exits. It can omit poll counts. The [successful exchange](../examples/sequence/report_export_polling_sequence.json) explains how the page learns of completion through an initial query, worker report, second query and returned link. In both views a job ID proves only acceptance. The two polls illustrate one run. Their count is not fixed.
 
 ## Turn the outline into JSON
+
+Start with four or five essential changes and two or three colors as a readability target. Keep additional roles and states if their removal changes the answer. Give a group one color meaning across every view and add a legend for non-obvious categories. Avoid decorative icons. Use sentence case, retain proper names and abbreviations, and aim for subtitles of about five words. Shorten wording before relying on wrapping.
 
 List titles or messages in reading order. Replace “Process” with a specific action such as “Check progress by job ID”. Replace “Result” with the actual output, such as “Download link”. Keep identifiers, model versions, jobs and actor names consistent. Give subtitles additional information.
 

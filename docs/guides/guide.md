@@ -122,6 +122,20 @@ When opened directly, SVG files scale to fit the window and stay centered withou
 
 Use `--formats svg,source` to export SVG, JSON and Python without a PNG converter. The default is `svg,png,source`. Set `--scale` to a positive integer for PNG resolution (default 2). Without `--out-dir`, the files go next to the plan. To write a single file, pass a path ending in `.svg` or `.png` after the plan instead of using `--out-dir`.
 
+Set `theme` in the JSON plan to `auto` (default), `light` or `dark`. SVG is transparent and follows the viewer’s theme by default. PNG defaults to light colors on white. Set `"background":"dark"` to use dark paper in both formats or `"background":"transparent"` to preserve PNG transparency too. See [colors and themes](../../references/guides/presentation.md).
+
+### Five editable examples
+
+| Question | Plan | Layout |
+| --- | --- | --- |
+| What happens next? | [Four steps](../../references/examples/flow/diagram_design_steps.json) | Two to four short steps share a row. Long labels can trigger a column. |
+| What needs another check? | [Data review](../../references/examples/flow/data_quality_check.json) | Keep a local retry beside the question. Draw an explicit loop when its target matters. |
+| What belongs to the server? | [Structure](../../references/examples/structure/server_login_structure.json) | Nest components in `parts`. Set `connected` per container only when the parts interact. |
+| Where does the water go? | [Layered section](../../references/examples/schematic/water_heater_section.json) | Add layers, ports and movement. Leaders connect labels on one side. |
+| Who receives the result? | [Login sequence](../../references/examples/sequence/user_login_sequence.json) | Label every message. Use solid requests and dashed replies. |
+
+Aim for three or four participants and up to eight messages per scene. Preserve critical exchanges. Split longer scenarios at a completed round when appropriate. See the [sequence](../../references/guides/sequence.md) and [illustration](../../references/guides/illustrations.md) guides.
+
 Browse `references/examples/flow/` for main paths and branches, `grid/` for grids and lanes, and `sequence/` for interactions. Copy a similar plan and edit its `filename`, title, nodes and relationships. The renderer reads structured JSON. The agent interprets the source material and decides what belongs in the plan.
 
 ## Planning the content
@@ -156,7 +170,7 @@ Start with the question the reader should be able to answer. The [planning refer
 | Roles, phases and trust domains | Use lanes, phase dividers and labeled boundaries | [Offline and online](../../references/examples/grid/document_search_offline_online_workflow.json) · [Trust boundaries](../../references/examples/flow/prompt_sanitization_boundary_flow.json) |
 | Local processes and numbers | Use titled horizontal subprocesses, feedback lines and separate worked examples | [Quality checks](../../references/examples/flow/manuscript_quality_review_pipeline.json) · [Counter feedback](../../references/examples/flow/safe_cam_merge_feedback_flow.json) |
 
-In a sequence diagram, actor colors show responsibility and background groups show which interactions belong together. Choose [plain white](../../references/examples/sequence/manuscript_proof_approval_sequence.json) for a short exchange, a [dashed frame](../../references/examples/sequence/sequence.json) for a loop or [gray sections](../../references/examples/sequence/editorial_parallel_review_sequence.json) for multiple rounds. Preserve message order and conditions when changing styles.
+In a sequence diagram, actor colors show responsibility and background groups show which interactions belong together. Choose [no grouping](../../references/examples/sequence/manuscript_proof_approval_sequence.json) for a short exchange, a [dashed frame](../../references/examples/sequence/sequence.json) for a loop or [gray sections](../../references/examples/sequence/editorial_parallel_review_sequence.json) for multiple rounds. Preserve message order and conditions when changing styles.
 
 ### Corner badges
 
