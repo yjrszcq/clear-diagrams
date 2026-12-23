@@ -91,6 +91,49 @@ def element(parent, tag, **attrs):
     return ET.SubElement(parent, tag, {k.replace('_','-'):str(v) for k,v in attrs.items()})
 
 
+class BadgeRow:
+    """Ordered cross-references on a box. Layout state lives on the plan copy."""
+    radius = 10
+    pitch = 24
+
+    def __init__(self, values, color):
+        self.inset = False
+        self.labels = []
+        for value in items(values):
+            check(type(value) in (str, int) and re.fullmatch(r"[A-Za-z0-9]{1,2}", str(value)),
+                  "badges 只接受一到两位数字或英文字母")
+            self.labels.append(str(value))
+        check(len(set(self.labels)) == len(self.labels), "同一节点的 badges 请勿重复")
+        check(isinstance(color, str) and color in COLORS, "未知的 badge_color")
+        self.color = color
+
+    def positions(self, right):
+        return [right - 18 - i*self.pitch for i in reversed(range(len(self.labels)))]
+
+    def draw(self, c, xs, y):
+        fill, stroke, _, ink = COLORS[self.color]
+        for x, label in zip(xs, self.labels):
+            element(c.layer, "circle", cx=x, cy=y, r=self.radius, fill=fill,
+                    stroke=stroke, stroke_width=.5)
+            px = 12 if len(label) == 1 else min(10, 16 * 10 // size(label, 10))
+            c.text(x, y, label, px, ink)
+
+
+class BadgeWidthError(ValueError):
+    """A candidate layout cannot fit the badges in one row."""
+
+
+class RetryBadges(Exception):
+    """Rerun layout after reserving an inside row for obstructed badges."""
+
+
+def near_segment(x, y, segment, clearance):
+    (a,b),(u,v) = segment
+    dx,dy = u-a,v-b
+    t = max(0,min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy or 1)))
+    return math.hypot(x-a-t*dx,y-b-t*dy) < clearance
+
+
 class Canvas:
     def __init__(self, plan, width):
         self.width = width
@@ -106,6 +149,8 @@ class Canvas:
         self.mask_fill='white'
         self.lines=[]
         self.tips=[]
+        self.badges=[]
+        self.strokes=[]
 
     def text(self,x,y,s,px=12,color=INK,bold=False,anchor="middle",mask=False):
         w = size(s,px)
@@ -153,6 +198,7 @@ class Canvas:
             x,y = x-3*dx,y-3*dy
             points[-1]=(x,y)
         def path(pts, dashed=False):
+            self.strokes.extend(zip(pts,pts[1:]))
             d = 'M'+' L'.join(f'{u:g} {v:g}' for u,v in pts)
             p=element(layer,'path',d=d,stroke=color or ("#999999" if thin else WIRE),fill='none',
                       stroke_width=.65 if thin else 1.5,stroke_linejoin="round",stroke_linecap="round")
@@ -162,6 +208,23 @@ class Canvas:
         if arrow:
             path([(x-6*dx+4*dy,y-6*dy-4*dx),(x,y),(x-6*dx-4*dy,y-6*dy+4*dx)])
 
+    def place_badges(self):
+        # Routes, arrowheads, lifelines and captions are all known at this point.
+        retry = False
+        for row, xs, y in self.badges:
+            pad = row.radius + 2
+            if not row.inset and any(
+                any(near_segment(x,y,seg,pad) for seg in self.strokes) or
+                any(l < x+pad and r > x-pad and t < y+pad and b > y-pad
+                    for l,t,r,b,_ in self.bounds) for x in xs
+            ):
+                row.inset = True
+                retry = True
+            else:
+                row.draw(self,xs,y)
+        if retry:
+            raise RetryBadges
+
     def finish(self,h,plan):
         if 'note' in plan:
             for s in wrap(plan['note'],self.width-64):
@@ -169,6 +232,7 @@ class Canvas:
                 h+=18
             h+=18
         h=footer(self,h,plan)
+        self.place_badges()
         # Let standalone viewers fit the whole diagram to their viewport.
         # The viewBox supplies the aspect ratio when embedded in a document.
         self.svg.attrib.update(width="100%", viewBox=f'0 0 {self.width} {h}',
@@ -196,12 +260,26 @@ class Box:
         if self.sub:
             self.h+= (18 if compact else 12) + 18*(len(self.sub)-1)
 
+        self.badges=obj.get('badges')
+        self.extra=0
+        if self.badges:
+            if self.badges.positions(w)[0] < 14:
+                raise BadgeWidthError("节点太窄，请减少角标数量或扩大列宽")
+            # Keep at least 2 units of air between the circle and the first text line.
+            first_top=self.h/2-(len(self.title)-1)*10-len(self.sub)*9-(6 if compact else 7)
+            reserve=26 if self.badges.inset else 12
+            self.extra=max(0,math.ceil(reserve-first_top))
+            self.h+=self.extra
+
     def draw(self,c,x,cy,h=None,rx=8):
         h=h or self.h
         fill,stroke,title,detail=COLORS[self.color]
         element(c.layer,'rect',x=x-self.w/2,y=cy-h/2,width=self.w,height=h,rx=rx,
                 fill=fill,stroke=stroke,stroke_width=.5,stroke_dasharray="4 3" if self.dashed else "none")
-        y=cy-(len(self.title)-1)*10-len(self.sub)*9
+        if self.badges:
+            xs=self.badges.positions(x+self.w/2)
+            c.badges.append((self.badges,xs,cy-h/2+(14 if self.badges.inset else 0)))
+        y=cy+self.extra/2-(len(self.title)-1)*10-len(self.sub)*9
         for s in self.title:
             c.text(x,y,s,12 if self.compact else 14,detail if self.compact else title,not self.compact)
             y+=20
@@ -210,7 +288,7 @@ class Box:
             y+=18
 
 
-BOX='title detail color dashed'
+BOX='title detail color dashed badges'
 COMMON='type title desc note footer legend ' 
 
 WIRE_COLORS = {"purple":"#7f77dd", "teal":"#1d9e75", "coral":"#d85a30",
@@ -218,7 +296,7 @@ WIRE_COLORS = {"purple":"#7f77dd", "teal":"#1d9e75", "coral":"#d85a30",
 
 
 def prepare(plan):
-    """Resolve semantic module IDs once, so swatches always match their nodes."""
+    """Resolve module IDs and prepare badge rows without mutating user input."""
     from copy import deepcopy
     p=deepcopy(plan)
     modules=p.pop('modules',{})
@@ -231,6 +309,8 @@ def prepare(plan):
         if isinstance(o,list):
             for v in o: resolve(v)
         elif isinstance(o,dict):
+            if 'badges' in o:
+                o['badges']=BadgeRow(o['badges'],o.pop('badge_color','purple'))
             if 'module' in o:
                 key=o.pop('module')
                 check(key in modules,f"未知模块 {key}")
@@ -279,7 +359,10 @@ def draw_legend(c,y,entries):
     rows=[[]]
     used=0
     for item in items(entries):
-        fields(item,'label color dashed line')
+        fields(item,'label color dashed line badge')
+        if 'badge' in item:
+            check(item['badge'] is True and not item.get('line') and not item.get('dashed'),
+                  "圆形图例请单独使用 badge: true")
         text=short(item['label'],c.width-116)
         w=size(text)+ (42 if item.get('line') else 22)
         if used+w>c.width-58:
@@ -297,8 +380,11 @@ def draw_legend(c,y,entries):
                 dx=42
             else:
                 fill,stroke,*_=COLORS[key]
-                element(c.layer,'rect',x=x,y=y+1,width=14,height=14,rx=3,fill=fill,
-                        stroke=stroke,stroke_width=.6,stroke_dasharray='3 2' if o.get('dashed') else 'none')
+                if o.get('badge'):
+                    element(c.layer,'circle',cx=x+7,cy=y+8,r=7,fill=fill,stroke=stroke,stroke_width=.5)
+                else:
+                    element(c.layer,'rect',x=x,y=y+1,width=14,height=14,rx=3,fill=fill,
+                            stroke=stroke,stroke_width=.6,stroke_dasharray='3 2' if o.get('dashed') else 'none')
                 dx=22
             c.text(x+dx,y+8,o['label'],anchor='start')
             x+=w+34
@@ -451,6 +537,7 @@ def fork(c,branches,y,join,relation,above,below):
 class Decision:
     def __init__(self, node):
         check('detail' not in node, '判断只放一个问题，请把解释移到前一步')
+        check('badges' not in node, '角标仅用于矩形节点，请移到对应动作框')
         self.title=short_question(node)
         self.dashed=node.get('dashed',False)
         self.w=max(260,2*math.ceil(size(self.title,14)*.74))
@@ -1124,9 +1211,15 @@ def balanced_flow(p):
             rows.append(row[::-1] if len(rows)%2 else row)
         alt={k:v for k,v in p.items() if k!='steps'}
         alt.update(rows=rows,links=[list(pair) for pair in zip(keys,keys[1:])])
-        svg=grid(alt)
+        try:
+            svg=grid(alt)
+        except BadgeWidthError:
+            if options:
+                continue
+            raise
         w,h=canvas_size(ET.fromstring(svg))
-        extra=max(0,svg.count(b'<text ')-sum(1+('detail' in s) for s in steps))
+        extra=max(0,svg.count(b'<text ')-sum(1+('detail' in s)+
+                  (len(s['badges'].labels) if 'badges' in s else 0) for s in steps))
         # Avoid a final row consisting of one isolated node if there is a comparable fit.
         penalty=80 if n%cols==1 else 0
         # Favor a new row at a module transition over mixing unrelated stages.
@@ -1142,7 +1235,14 @@ def render(plan):
     plan.pop('filename', None)  # A delivery name never changes the SVG itself.
     kind=plan['type']
     check(kind in ('flow','sequence'),"type 应为 flow 或 sequence")
-    return (balanced_flow if kind=='flow' else sequence)(plan)
+    draw = balanced_flow if kind=='flow' else sequence
+    # Each retry moves at least one additional row inside its box. Keep layout
+    # options on the caller's plan intact when balanced_flow pops its mode.
+    while True:
+        try:
+            return draw(plan.copy())
+        except RetryBadges:
+            continue
 
 
 def diagram_name(plan):

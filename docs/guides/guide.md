@@ -158,6 +158,16 @@ Start with the question the reader should be able to answer. The [planning refer
 
 In a sequence diagram, actor colors show responsibility and background groups show which interactions belong together. Choose [plain white](../../references/examples/sequence/manuscript_proof_approval_sequence.json) for a short exchange, a [dashed frame](../../references/examples/sequence/sequence.json) for a loop or [gray sections](../../references/examples/sequence/editorial_parallel_review_sequence.json) for multiple rounds. Preserve message order and conditions when changing styles.
 
+### Corner badges
+
+A check can apply to several stages, and a stage can require multiple checks. Add `"badges":[1,2]` to a rectangular node to place two circles in that order along its top-right edge. In this example the typeset proof needs both checks. The numbers refer to the cards below.
+
+![Single and paired badges with a circular legend](../images/manuscript_review_badges_en.svg)
+
+[Editable JSON](../../references/examples/flow/manuscript_review_badges_en.json) · [Badge options](../../references/guides/presentation.md#corner-badges)
+
+Badges default to purple. Override the color with `"badge_color":"teal"`. Add `{"badge":true,"color":"purple","label":"Check ID"}` to a custom legend for a matching circle. Sequence actors and local actions also support badges. Messages retain their own chronological numbering.
+
 ## Editing and exporting
 
 Use a shared lowercase English stem that names the subject, process and purpose. The English flowchart example uses `report_export_workflow_en`.

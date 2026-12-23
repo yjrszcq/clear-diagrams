@@ -1,0 +1,22 @@
+{
+  "type": "flow",
+  "filename": "manuscript_review_badges.svg",
+  "title": "稿件各阶段需要哪些检查",
+  "desc": "角标 1 表示事实核查，角标 2 表示版式检查。初稿查事实，排版后查两项，付印前再查版式。",
+  "steps": [
+    {"title": "审阅初稿", "detail": "逐项核对引文与数据", "color": "gray", "badges": [1]},
+    {"title": "复核排版稿", "detail": "核对修订内容和图表位置", "color": "gray", "badges": [1, 2]},
+    {"title": "确认付印稿", "detail": "检查最终页码与分页", "color": "gray", "badges": [2]}
+  ],
+  "footer": [
+    {"cards": [
+      {"title": "1  事实核查", "detail": "数据与引用是否符合原文？", "color": "purple"},
+      {"title": "2  版式检查", "detail": "分页与图表是否正确？", "color": "purple"}
+    ]}
+  ],
+  "legend": [
+    {"color": "gray", "label": "审稿阶段"},
+    {"color": "purple", "label": "检查项目"},
+    {"color": "purple", "badge": true, "label": "本阶段适用的检查编号"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "flow",
+  "filename": "manuscript_review_badges_en.svg",
+  "title": "Which checks apply at each review stage?",
+  "desc": "Check facts in the draft, both facts and layout in the typeset proof, then layout in the print proof.",
+  "steps": [
+    {"title": "Review the draft", "detail": "Verify quotes and figures", "color": "gray", "badges": [1]},
+    {"title": "Review the typeset proof", "detail": "Check edits and figure placement", "color": "gray", "badges": [1, 2]},
+    {"title": "Sign off the print proof", "detail": "Check page numbers and breaks", "color": "gray", "badges": [2]}
+  ],
+  "footer": [
+    {"cards": [
+      {"title": "1  Fact check", "detail": "Do quotes and data match the source?", "color": "purple"},
+      {"title": "2  Layout check", "detail": "Are pages and figures in order?", "color": "purple"}
+    ]}
+  ],
+  "legend": [
+    {"color": "gray", "label": "Review stage"},
+    {"color": "purple", "label": "Check"},
+    {"color": "purple", "badge": true, "label": "Applicable check ID"}
+  ]
+}

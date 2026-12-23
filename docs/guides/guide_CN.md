@@ -158,6 +158,16 @@ python3 scripts/render.py references/examples/flow/kmeans.json --formats png --s
 
 时序图中，角色颜色表示谁负责，背景分组表示交互范围。短场景可用[连续白底](../../references/examples/sequence/manuscript_proof_approval_sequence.json)，局部循环用[虚线框](../../references/examples/sequence/sequence.json)，多轮交互用[浅灰分区](../../references/examples/sequence/editorial_parallel_review_sequence.json)。切换样式时要保留消息顺序和必要条件。
 
+### 右上角编号
+
+同一项检查可以对应多个阶段，一个阶段也可以同时涉及多项检查。在矩形节点里写 `"badges":[1,2]`，两个圆形角标就会按顺序排在右上边线上。下图中，复核排版稿时要同时检查事实和版式。编号与下方的检查项目一一对应。
+
+![稿件复核的单角标、双角标与圆形图例](../images/manuscript_review_badges.svg)
+
+[查看示例 JSON](../../references/examples/flow/manuscript_review_badges.json) · [角标参数（英文）](../../references/guides/presentation.md#corner-badges)
+
+默认角标为紫色，用 `"badge_color":"teal"` 可改为青绿色。自定义图例中加入 `{"badge":true,"color":"purple","label":"检查编号"}` 即可显示同色圆形。时序图的参与者和本地操作框也支持角标，消息仍按发生顺序单独编号。
+
 ## 输出与修改
 
 同一张图的文件共用英文小写主名，通常按“主题、具体过程、用途”命名。以 `report_export_workflow` 为例。
